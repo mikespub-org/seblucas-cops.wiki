@@ -1,7 +1,9 @@
+# COPS on Synology
 This Howto describes how COPS can be installed on a Synology NAS box. This installation was made on a bootstrapped DS212+ with telnet access. But the bootstrapping and telnet access in itself should not be necessary to get a successful COPS install. This Howto is not describing howto gain telnet access of howto bootstrap your Synology. There are other Wiki's and forums for that.
 
 The howto is based on several posts made at the [Mobileread forum](http://www.mobileread.com/forums/showthread.php?t=170903) and personal experiences. Credits to all people who helped putting this howto together (doncaruana, warfab, Northguy).
 
+# Common steps
 **1) On Synology, enable Web Station**
 
 Control Panel -> Web Services -> Web Applications Tab: "Enable Web Station". 
@@ -14,7 +16,7 @@ You will now have a share on your diskstation called "Web". Determine if you are
 **3) Take the COPS zip file and unzip it right in your Calibre directory on the webroot share _(<webroot>/Calibre)_.**
 
 **4) Make a new copy of the file called _"config_default.php"_ and name it _"config_local.php"_**
-
+# If you want your Calibre directory inside your webroot
 **5) Add the calibre database from your PC to the webroot folder.**
 
 I prefer a subfolder, so I installed the database in _<webroot>/Calibre/Data/_. The database can be found by examining the library location from within Calibre. You can click on the icon on the menu bar at the top of calibre (that looks like the calibre "logo") and it will say "Your calibre library is currently located at ...". For Win7, this is C:\Users\<your user name>\Calibre Library.
@@ -44,5 +46,26 @@ Go back into it and click on that same icon as above and select "Switch/create l
 **8) Test COPS**
 
 Now you just need to get your reader of choice to recognize the OPDS catalog. Point the web browser of your reader to the IP address and Calibre folder (for instance 192.168.1.10/Calibre/) of your NAS and start browsing your catalog. NB: do not reference the Data folder directly.
+# If you want your Calibre directory outside your webroot
 
+**5') Change your open_base_dir
+I choose to install in a shared folder named "logiciel" and the full path is :
 
+/volume1/logiciel/feedbook
+
+I had to go to Control Panel -> Web Services -> Web Applications and Customise PHP open_base_dir to append :
+
+`:/volume1/logiciel/feedbook/
+
+You'll have to load your Calibre database to your shared folder
+
+**6) Edit the file _"config_local.php"_** 
+`$config['calibre_directory'] = '/volume1/logiciel/feedbook/';
+
+`$config['calibre_internal_directory'] = '/volume1/logiciel/feedbook/'; 
+
+`$config['cops_x_accel_redirect'] = "X-Sendfile";
+
+If you use at least DSM 4.1 you can also enable URL rewriting : 
+
+`$config['cops_use_url_rewriting'] = "1";
