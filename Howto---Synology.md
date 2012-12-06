@@ -49,6 +49,7 @@ Now you just need to get your reader of choice to recognize the OPDS catalog. Po
 # If you want your Calibre directory outside your webroot
 
 **5') Change your open_base_dir**
+
 I choose to install in a shared folder named "logiciel" and the full path is :
 
 /volume1/logiciel/feedbook
