@@ -1,6 +1,6 @@
-This Howto describes how COPS can be installed on a Synology NAS box. This installation was made on a bootstrapped DS212+ with telnet access. But the bootstrapping and telnet access in itself should not be necessary to get a successful COPS install (unless you would like to mount a Calibre database which resides outside the webroot database). This Howto is not describing howto gain telnet access of howto bootstrap your Synology. There are other Wiki's and forums for that.
+This Howto describes how COPS can be installed on a Synology NAS box. This installation was made on a bootstrapped DS212+ with telnet access. But the bootstrapping and telnet access in itself should not be necessary to get a successful COPS install. This Howto is not describing howto gain telnet access of howto bootstrap your Synology. There are other Wiki's and forums for that.
 
-The howto is based on several posts made at the [Mobileread forum](http://www.mobileread.com/forums/showthread.php?t=170903) and personal experiences. Credits to all people who helped putting this howto together (doncaruana, warfab and others).
+The howto is based on several posts made at the [Mobileread forum](http://www.mobileread.com/forums/showthread.php?t=170903) and personal experiences. Credits to all people who helped putting this howto together (doncaruana, warfab, Northguy).
 
 **1) On Synology, enable Web Station**
 
@@ -11,7 +11,7 @@ Checked the following boxes: "Enable PHP Cache" and "Enable PHP safe mode..."
 
 You will now have a share on your diskstation called "Web". Determine if you are going to put your library in the root or use a subfolder (I used a subfolder named "Calibre" - we'll run with that for now, but don't create it yet). You should probably now map this new share to a drive on your PC.
 
-**3) Take the COPS zip file and unzip it right in your Calibre directory on the sebroot share _(<webroot>/Calibre)_.**
+**3) Take the COPS zip file and unzip it right in your Calibre directory on the webroot share _(<webroot>/Calibre)_.**
 
 **4) Make a new copy of the file called _"config_default.php"_ and name it _"config_local.php"_**
 
@@ -29,11 +29,6 @@ You must change the reference to the data location:
 
 `$config['calibre_internal_directory'] = './Data/';`
 
-`$config['cops_x_accel_redirect'] = "location";`
-
-`$config['cops_use_url_rewriting'] = "0";`
-
-
 Optionally, if you'd like and change the name of the library and the timezone.
 
 The library name is here:
@@ -49,24 +44,5 @@ Go back into it and click on that same icon as above and select "Switch/create l
 **8) Test COPS**
 
 Now you just need to get your reader of choice to recognize the OPDS catalog. Point the web browser of your reader to the IP address and Calibre folder (for instance 192.168.1.10/Calibre/) of your NAS and start browsing your catalog. NB: do not reference the Data folder directly.
-
-**9) Enable downloading of files**
-
-You should now be able to see the books in your Library. In order to be able to download the files, you need to change one more thing. Edit the file fetch.php and put // before the last two lines.
-
-`// header("Content-Type: application/force-download");`
-
-`// header ($config['cops_x_accel_redirect'] . ": " . $config['calibre_internal_directory'] . $file);`
-
-Add this line below the lines above.
-
-`
-readfile($config['calibre_internal_directory'] . $file);
-`
-## FINISHED
-
-Options to add later:
-References to database outside webroot environment
-
 
 
