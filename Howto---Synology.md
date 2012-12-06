@@ -48,7 +48,7 @@ Go back into it and click on that same icon as above and select "Switch/create l
 Now you just need to get your reader of choice to recognize the OPDS catalog. Point the web browser of your reader to the IP address and Calibre folder (for instance 192.168.1.10/Calibre/) of your NAS and start browsing your catalog. NB: do not reference the Data folder directly.
 # If you want your Calibre directory outside your webroot
 
-**5) Change your open_base_dir
+**5') Change your open_base_dir**
 I choose to install in a shared folder named "logiciel" and the full path is :
 
 /volume1/logiciel/feedbook
@@ -60,6 +60,7 @@ I had to go to Control Panel -> Web Services -> Web Applications and Customise P
 You'll have to load your Calibre database to your shared folder
 
 **6) Edit the file _"config_local.php"_** 
+
 `$config['calibre_directory'] = '/volume1/logiciel/feedbook/';
 
 `$config['calibre_internal_directory'] = '/volume1/logiciel/feedbook/'; 
