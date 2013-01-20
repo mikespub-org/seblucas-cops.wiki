@@ -56,18 +56,18 @@ I choose to install in a shared folder named "logiciel" and the full path is :
 
 I had to go to Control Panel -> Web Services -> Web Applications and Customise PHP open_base_dir to append :
 
-`:/volume1/logiciel/feedbook/
+`:/volume1/logiciel/feedbook/`
 
 You'll have to load your Calibre database to your shared folder
 
 **6) Edit the file _"config_local.php"_** 
 
-`$config['calibre_directory'] = '/volume1/logiciel/feedbook/';
+`$config['calibre_directory'] = '/volume1/logiciel/feedbook/';`
 
-`$config['calibre_internal_directory'] = '/volume1/logiciel/feedbook/'; 
+`$config['calibre_internal_directory'] = '/volume1/logiciel/feedbook/';`
 
-`$config['cops_x_accel_redirect'] = "X-Sendfile";
+`$config['cops_x_accel_redirect'] = "X-Sendfile";`
 
 If you use at least DSM 4.1 you can also enable URL rewriting : 
 
-`$config['cops_use_url_rewriting'] = "1";
+`$config['cops_use_url_rewriting'] = "1";`
