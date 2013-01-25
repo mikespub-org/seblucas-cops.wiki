@@ -8,7 +8,7 @@ COPS is a light alternative to Calibre content server / Calibre2OPDS.
 * Web browsable catalog accessible on every device (smartphone, tablet, e-ink eReader, ...).
 
 ## Howto
-* [Url Rewriting with COPS](https://github.com/seblucas/cops/wiki/Howto---UrlRewriting)
+* [Url Rewriting with COPS](https://github.com/seblucas/cops/wiki/Url-Rewriting-with-COPS)
 * [Howto - Synology](https://github.com/seblucas/cops/wiki/Howto---Synology)
 
 ## Home page
