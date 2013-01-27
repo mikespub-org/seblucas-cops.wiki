@@ -46,7 +46,7 @@ if (!isset($config))
   
     $config['calibre_directory'] = '/home/calibre/Dropbox/Calibre/';
     
-    $config['calibre_internal_directory'] = 'Calibre'; 
+    $config['calibre_internal_directory'] = '/Calibre/'; 
 
     $config['cops_full_url'] = 'opds.mydomain.com'; 
         
