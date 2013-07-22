@@ -13,17 +13,19 @@ server {
     index feed.php;
 
     location /download/ {
-      rewrite ^/download/(\d+)/.*\.(.*)$ /fetch.php?data=$1&type=$2 last;
-      break;
-    }
+          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /fetch.php?data=$1&db=$2&type=$3 last;
+          rewrite ^/download/(\d+)/.*\.(.*)$ /fetch.php?data=$1&type=$2 last;
+          break;
+        }
 
-    location ~ ^/images.*\.(gif|png|ico|jpg)$ {
-            expires 31d;
-    }
+        location ~ ^/images.*\.(gif|png|ico|jpg)$ {
+                expires 31d;
+        }
 
-    location ~ .(js|css)$ {
-            expires 31d;
-    }
+        location ~ .(js|css|eot|svg|woff|ttf)$ {
+                expires 31d;
+        }
+
     
     location ~ \.php$ {
        include /etc/nginx/fastcgi_params;
