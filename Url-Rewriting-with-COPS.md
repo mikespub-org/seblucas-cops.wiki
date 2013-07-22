@@ -3,8 +3,9 @@ The Kobo eReader Touch's browser cannot download through php file (the extension
  * Nginx :
 ``` 
       location /download/ {
-        rewrite ^/download/(\d+)/.*\.(.*)$ /fetch.php?data=$1&type=$2 last;
-        break;
+          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /fetch.php?data=$1&db=$2&type=$3 last;
+          rewrite ^/download/(\d+)/.*\.(.*)$ /fetch.php?data=$1&type=$2 last;
+          break;
       }
 ```
     
