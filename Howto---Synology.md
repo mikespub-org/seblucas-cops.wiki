@@ -3,6 +3,14 @@ This Howto describes how COPS can be installed on a Synology NAS box. This insta
 
 The howto is based on several posts made at the [Mobileread forum](http://www.mobileread.com/forums/showthread.php?t=170903) and personal experiences. Credits to all people who helped putting this howto together (doncaruana, warfab, Northguy).
 
+# Synology package
+
+A package is available though http://www.synocommunity.com/.
+
+You can install the package repository by following this how to http://www.synocommunity.com/faq or by downloading the package here : http://www.synocommunity.com/packages.
+
+You may have to change your open_base_dir parameter like it's explained afterwards.
+
 # Common steps
 **1) On Synology, enable Web Station**
 
