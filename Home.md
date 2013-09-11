@@ -23,7 +23,7 @@ COPS is a light alternative to Calibre content server / Calibre2OPDS.
 * [Full configuration with Nginx](https://github.com/seblucas/cops/wiki/Full-example-with-Nginx)
 
 ## Version History
-see [http://blog.slucas.fr/en/oss/calibre-opds-php-server-changelog](the official changelog)
+see [the official changelog](http://blog.slucas.fr/en/oss/calibre-opds-php-server-changelog)
 
 Or you can also check [https://github.com/seblucas/cops/issues/milestones?state=closed](closed milestones)
 
