@@ -21,6 +21,5 @@ The Kobo eReader Touch's browser cannot download through php file (the extension
 there is a "Auxiliary parameters" texbox in witch you have to enter this string (adjust the path for your specific case) :
 ``` 
 url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/fetch.php?data=$1&type=$2", 
-
 "^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/fetch.php?data=$1&db=$2&type=$3")
 ``` 
