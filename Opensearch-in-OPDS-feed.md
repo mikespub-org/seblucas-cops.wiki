@@ -3,6 +3,7 @@ Opensearch allow searching through an OPDS catalog. It's working with :
   * FBReaderJ
   * Megareader
   * Bluefire
+  * Marvin
 
 Aldiko Reader on Android didn't implement it properly so it won't work with COPS or any other custom OPDS catalog.
 
