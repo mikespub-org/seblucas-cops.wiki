@@ -23,3 +23,6 @@ There's an old bug with Android about that. Long story short, you'll have to use
 
 Kobo's browser don't support HTTP basic auth but you can use login.html as a workaround.
 
+**How do I use search in the HTML catalog**
+
+You have to click on the cog wheel (top right).
