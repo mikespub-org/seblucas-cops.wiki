@@ -18,3 +18,8 @@ Please open an issue with the user agent of your device (check with http://whats
 **I've password protected my COPS and I can't download books with my Android device**
 
 There's an old bug with Android about that. Long story short, you'll have to use an OPDS client to download your books (FBReaderJ for example).
+
+**I've password protected my COPS and my Kobo can't access it anymore**
+
+Kobo's browser don't support HTTP basic auth but you can use login.html as a workaround.
+
