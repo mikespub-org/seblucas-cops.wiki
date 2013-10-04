@@ -26,3 +26,13 @@ Kobo's browser don't support HTTP basic auth but you can use login.html as a wor
 **How do I use search in the HTML catalog**
 
 You have to click on the cog wheel (top right).
+
+**COPS seems to be working correctly (I can see covers and book information) but I can't download books**
+
+9 times out of 10, it's due to this setting in config_local.php :
+
+``
+$config['cops_use_url_rewriting'] = "1";
+``
+
+If you enabled URL rewriting, you'll have to make sure your webserver can do it. If you don't know, just remove this line and you'll be able to download books.
