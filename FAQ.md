@@ -47,4 +47,4 @@ You can also check this setting :
     $config['calibre_internal_directory'] = ''; 
 ```
 
-As stated in the comment : it should only be filled when using Nginx. If you don't know if you're running Nginx then you probably not running it so leave it empty.
+As stated in the comment : it should only be filled when using Nginx. If you don't know if you're running Nginx then you're probably not running it so leave it empty.
