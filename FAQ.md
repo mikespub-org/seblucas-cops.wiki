@@ -38,13 +38,13 @@ $config['cops_use_url_rewriting'] = "1";
 If you enabled URL rewriting, you'll have to make sure your webserver can do it. If you don't know, just remove this line and you'll be able to download books.
 
 You can also check this setting :
-``
+```
     /*
      * SPECIFIC TO NGINX
      * The internal directory set in nginx config file
      * Leave empty if you don't know what you're doing
      */
     $config['calibre_internal_directory'] = ''; 
-``
+```
 
 As stated in the comment : it should only be filled when using Nginx. If you don't know if you're running Nginx then you probably not running it so leave it empty.
