@@ -13,7 +13,10 @@ You may have modified config_default.php and you shouldn't, all your settings sh
 
 **With a specific device, I only see a gray screen. On my favourite desktop browser everything work as expected**
 
-Please open an issue with the user agent of your device (check with http://whatsmyua.com/).
+A workaround has been added for Kindles and Sony PRS-TX.
+Cybook's browser don't handle HTML5 at all so the last version of COPS working with is 0.4.0.
+
+In case your device is not listed above, please open an issue with the user agent of your device (check with http://whatsmyua.com/).
 
 **I've password protected my COPS and I can't download books with my Android device**
 
@@ -30,6 +33,10 @@ Sony's browser don't like authentication while downloading books. You can check 
 **How do I use search in the HTML catalog**
 
 You have to click on the cog wheel (top right).
+
+**COPS seems to work fine, I can download most of my ebooks but some fails**
+
+It may be because the file path stored on Calibre library is different from the actual path on disk (often a case difference). You can check your library with checkconfig.php?full=1.
 
 **COPS seems to be working correctly (I can see covers and book information) but I can't download books**
 
