@@ -14,7 +14,7 @@ You may have modified config_default.php and you shouldn't, all your settings sh
 **With a specific device, I only see a gray screen. On my favourite desktop browser everything work as expected**
 
 A workaround has been added for Kindles and Sony PRS-TX.
-Cybook's browser don't handle HTML5 at all so the last version of COPS working with is 0.4.0.
+Cybook's browser don't handle HTML5 at all so the last working version of COPS is 0.4.0.
 
 In case your device is not listed above, please open an issue with the user agent of your device (check with http://whatsmyua.com/).
 
