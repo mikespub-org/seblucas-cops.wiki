@@ -23,6 +23,10 @@ There's an old bug with Android about that. Long story short, you'll have to use
 
 Kobo's browser don't support HTTP basic auth but you can use login.html as a workaround.
 
+**I've password protected my COPS and my Sony PRS-T2 can't download any ebooks **
+
+Sony's browser don't like authentication while downloading books. You can check at the bottom of .htaccess for a workaround.
+
 **How do I use search in the HTML catalog**
 
 You have to click on the cog wheel (top right).
