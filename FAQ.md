@@ -9,7 +9,7 @@ You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it 
 
 **Each time I install a new version of COPS, all my settings are lost**
 
-You may have modified config_default.php and you shouldn't, all your settings should be config_local.php which is never overwritten.
+You may have modified config_default.php and you shouldn't, all your settings should be in config_local.php which is never overwritten.
 
 **With a specific device, I only see a gray screen. On my favourite desktop browser everything work as expected**
 
