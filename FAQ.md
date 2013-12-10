@@ -30,6 +30,8 @@ Kobo's browser don't support HTTP basic auth but you can use login.html as a wor
 
 Sony's browser don't like authentication while downloading books. You can check at the bottom of .htaccess for a workaround.
 
+Please note that Aldiko also has the same problem so please always try to remove authentication check before filing a bug.
+
 **How do I use search in the HTML catalog**
 
 You have to click on the cog wheel (top right).
