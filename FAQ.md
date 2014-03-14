@@ -61,3 +61,9 @@ You can also check this setting :
 ```
 
 As stated in the comment : it should only be filled when using Nginx. If you don't know if you're using Nginx or not then you're probably not running it so leave it empty.
+
+**After update my Synology's firmware to DSM 5, COPS is not working anymore**
+
+Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system.
+
+You can try checking the "mssql" checkbox or if it doesn't work there is the [hard way](http://www.mobileread.com/forums/showpost.php?p=2785262&postcount=824)
