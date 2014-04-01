@@ -25,7 +25,7 @@ I had to go to Control Panel -> Web Services -> Web Applications and Customise P
 
 `:/volume1/logiciel/feedbook/`
 
-You'll have to load your Calibre database to your shared folder
+You'll have to load your Calibre database to your shared folder and set permission to the new 'http' group if your database is not found
 
 **6) If needed, edit the file _"config_local.php"_** 
 
