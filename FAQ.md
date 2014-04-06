@@ -64,6 +64,6 @@ As stated in the comment : it should only be filled when using Nginx. If you don
 
 **After update my Synology's firmware to DSM 5, COPS is not working anymore**
 
-Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system.
+Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system. X-SendFile is also not working anymore and I still have doubts about URL Rewriting.
 
 You can try checking the "mssql" checkbox or if it doesn't work there is the [hard way](http://www.mobileread.com/forums/showpost.php?p=2785262&postcount=824)
