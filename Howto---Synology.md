@@ -15,7 +15,7 @@ You may have to change your open_base_dir parameter like it's explained afterwar
 Control Panel -> Web Services -> Web Applications Tab: "Enable Web Station". 
 Checked the following boxes: "Enable PHP Cache" and "Enable PHP safe mode..."
 
-**2') Change your open_base_dir**
+**2) Change your open_base_dir**
 
 I choose to install in a shared folder named "logiciel" and the full path is :
 
@@ -27,7 +27,7 @@ I had to go to Control Panel -> Web Services -> Web Applications and Customise P
 
 You'll have to load your Calibre database to your shared folder and set permission to the new 'http' group if your database is not found
 
-**6) If needed, edit the file _"config_local.php"_** 
+**3) If needed, edit the file _"config_local.php"_** 
 
 `$config['calibre_directory'] = '/volume1/logiciel/feedbook/';`
 
@@ -35,4 +35,6 @@ If you use at least DSM 4.1 you can also enable URL rewriting :
 
 `$config['cops_use_url_rewriting'] = "1";`
 
-*** Note that the default 'public' shared folder cannot be used for your Calibre database. It seems to create access issues. Avoid it in order to allow COPS to work fine.
+**4) Avoid default 'public' shared folder 
+
+Note that the default 'public' shared folder cannot be used for your Calibre database. It seems to create access issues. Avoid it in order to allow COPS to work fine.
