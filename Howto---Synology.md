@@ -35,6 +35,6 @@ If you use at least DSM 4.1 you can also enable URL rewriting :
 
 `$config['cops_use_url_rewriting'] = "1";`
 
-**4) Avoid default 'public' shared folder_**
+**4) Avoid default 'public' shared folder**
 
 Note that the default 'public' shared folder cannot be used for your Calibre database. It seems to create access issues. Avoid it in order to allow COPS to work fine.
