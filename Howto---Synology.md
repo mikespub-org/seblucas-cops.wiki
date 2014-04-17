@@ -9,6 +9,8 @@ You can install the package repository by following this how to http://www.synoc
 
 You may have to change your open_base_dir parameter like it's explained afterwards.
 
+If you're using DSM 5 please read the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
+
 # Common steps
 **1) On Synology, enable Web Station**
 
