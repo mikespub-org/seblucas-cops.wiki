@@ -16,3 +16,9 @@ Then create a new config file named: config_local.`<username>`.php and add the f
 `$config['cops_basic_authentication'] = array('username' => 'user', 'password' => 'xxxxx');`
 
 And change `user` into the same username as used in the config filename.
+
+## nginx
+
+If you're using nginx you may have to add this line to your connfiguration : 
+
+`fastcgi_pass_header Authorization;`
