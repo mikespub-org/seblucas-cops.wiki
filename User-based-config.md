@@ -19,6 +19,6 @@ And change `user` into the same username as used in the config filename.
 
 ## nginx
 
-If you're using nginx you may have to add this line to your connfiguration : 
+If you're using nginx you may have to add this line to your configuration : 
 
 `fastcgi_pass_header Authorization;`
