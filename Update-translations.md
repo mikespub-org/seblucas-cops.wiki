@@ -12,6 +12,10 @@ You can follow these steps to help :
 
 ## Translating online directly on your browser 
 This is an alternative way to help (and its non-official)
+
 You can updated files online using free Transifex platform : https://www.transifex.com/projects/p/cops/
-No software to install and you can invite others to help with your language.
-Note: When you finish the translations you need to download and send your language files to author     Sébastien Lucas (as sated above)
+* No software to install, just join in and translate in your browser (or request your language if missing)!
+* Invite others to help with your language.
+* Mark translations as "revised" so junior translators can't change it
+
+Note: When you finish the translations you need to download and send your language files to COPS author (as sated above)
