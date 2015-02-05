@@ -18,4 +18,4 @@ You can updated files online using free Transifex platform : https://www.transif
 * Invite others to help with your language.
 * Mark translations as "revised" so junior translators can't change it
 
-Note: When you finish the translations you need to download and send your language files to COPS author (as sated above)
+Note: When you finish the translations you need to download and send your language files to COPS author (as stated above)
