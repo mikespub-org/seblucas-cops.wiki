@@ -30,5 +30,9 @@ see [the official changelog](http://blog.slucas.fr/en/oss/calibre-opds-php-serve
 
 Or you can also check the [releases](https://github.com/seblucas/cops/releases)
 
+## Demo
+* [Using any browser](http://cops-demo.slucas.fr/index.php)
+* [Using OPDS client](http://cops-demo.slucas.fr/feed.php)
+
 ## Home page
 http://blog.slucas.fr/en/oss/calibre-opds-php-server
