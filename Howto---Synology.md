@@ -9,7 +9,9 @@ You can install the package repository by following this how to http://www.synoc
 
 You may have to change your open_base_dir parameter like it's explained afterwards.
 
-If you're using DSM 5 please read the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
+> If you're using _DSM 5_ please read the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
+
+> if you're using _DSM 6_: Install package "Web Station", the settings are there AND give the group http read access to the ebooks shared folder.
 
 # Common steps
 **1) On Synology, enable Web Station**
