@@ -17,7 +17,7 @@ You may have to change your open_base_dir parameter like it's explained afterwar
 **1) On Synology, enable Web Station**
 
 Control Panel -> Web Services -> Web Applications Tab: "Enable Web Station". 
-Checked the following boxes: "Enable PHP Cache" and "Enable PHP safe mode..."
+Checked the following boxes: "Enable PHP Cache" and "Enable PHP safe mode..." [This option does not exist in DSM 6.0.1-7393_1]
 
 **2) Change your open_base_dir**
 
