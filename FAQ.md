@@ -67,3 +67,19 @@ As stated in the comment : it should only be filled when using Nginx. If you don
 Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system. X-SendFile is also not working anymore and I still have doubts about URL Rewriting.
 
 You can try checking the "mssql" checkbox or if it doesn't work there is the [hard way](http://www.mobileread.com/forums/showpost.php?p=2785262&postcount=824)
+
+**What packages are needed to run on FreeBSD**
+
+In addition to following the setup instructions in the readme.md file with obvious changes since those are for Debian, not FreeBSD, the following packages need to be installed to get COPS working (assuming php56 is used):
+
+  * devel/pecl-intl
+  * textproc/php56-dom
+  * graphics/php56-gd
+  * devel/php56-json
+  * converters/php56-mbstring
+  * databases/php56-pdo_sqlite
+  * databases/php56-sqlite3
+  * textproc/php56-xml
+  * archivers/php56-zlib	
+
+_The above was tested on FreeBSD 10.3, Apache 2.4, mod_php56 (php 5.6)._
