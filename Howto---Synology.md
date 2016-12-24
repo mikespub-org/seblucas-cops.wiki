@@ -42,3 +42,32 @@ If you use at least DSM 4.1 you can also enable URL rewriting :
 **4) Avoid default 'public' shared folder**
 
 Note that the default 'public' shared folder cannot be used for your Calibre database. It seems to create access issues. Avoid it in order to allow COPS to work fine.
+
+**5) Other access issues**
+
+When your database is not on level 1 of a shared folder this might create access issues when folder traversing is not enabled for the http group. 
+
+Example:
+
+Access errors when trying to use the folder */volume1/Library/CalibreLibrary/*
+
+SynoCommunity packages only set permissions on the lowest directory level for the library. This is most likely where the issue lies: the *http* user tries to access *CalibreLibrary*, but cannot get past *Library* because it doesn't have access on that dir.
+
+Set at least traverse folders permissions (under custom, or set the whole read permissions set) for the *http* user to the folder Library. Alternatively, put your library a directory level higher (i.e. directly in a shared folder)
+
+For more info, see the following post:
+* https://github.com/seblucas/cops/issues/182#issuecomment-65195347
+
+**6) How to set folder traversing for the http user**
+
+1. File Station
+2. Select 'YOUR/OWN/SUB/FOLDER/'
+3. Right mouse click -> Properties
+4. Permissions tab
+5. Create
+6. Group: 'http'
+7. Copy from: none
+8. Apply to: All
+9. Permissions: Check every box under 'READ'
+
+
