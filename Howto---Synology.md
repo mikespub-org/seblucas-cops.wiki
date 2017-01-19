@@ -7,7 +7,7 @@ A package is available though http://www.synocommunity.com/.
 
 You can install the package repository by following this how to http://www.synocommunity.com/faq or by downloading the package here : http://www.synocommunity.com/packages.
 
-You may have to change your open_base_dir parameter like it's explained afterwards.
+You may have to change your open_basedir parameter like it's explained afterwards.
 
 > If you're using _DSM 5_ please read the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
 
@@ -19,13 +19,13 @@ You may have to change your open_base_dir parameter like it's explained afterwar
 Control Panel -> Web Services -> Web Applications Tab: "Enable Web Station". 
 Checked the following boxes: "Enable PHP Cache" and "Enable PHP safe mode..." [This option does not exist in DSM 6.0.1-7393_1]
 
-**2) Change your open_base_dir**
+**2) Change your open_basedir**
 
 I choose to install in a shared folder named "logiciel" and the full path is :
 
 /volume1/logiciel/feedbook
 
-I had to go to Control Panel -> Web Services -> Web Applications and Customise PHP open_base_dir to append :
+I had to go to Control Panel -> Web Services -> Web Applications and Customise PHP open_basedir to append :
 
 `:/volume1/logiciel/feedbook/`
 
