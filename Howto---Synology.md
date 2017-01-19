@@ -55,6 +55,8 @@ SynoCommunity packages only set permissions on the lowest directory level for th
 
 Set at least traverse folders permissions (under custom, or set the whole read permissions set) for the *http* user to the folder Library. Alternatively, put your library a directory level higher (i.e. directly in a shared folder)
 
+If you have done all these steps and still get a "metadata.db not found" error, this may be because the Web Station setting for open_basedir is being overridden by another PHP settings file. You can try to fix this by manually appending the library directory to the open_basedir variable in the file /usr/local/etc/php56/conf.d/user-settings.ini
+
 For more info, see the following post:
 * https://github.com/seblucas/cops/issues/182#issuecomment-65195347
 
