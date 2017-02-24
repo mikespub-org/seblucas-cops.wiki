@@ -5,7 +5,7 @@ This Howto describes how COPS can be installed on a Synology NAS box
 
 A package is available though http://www.synocommunity.com/.
 
-You can install the package repository by following this how to http://www.synocommunity.com/faq or by downloading the package here : http://www.synocommunity.com/packages.
+You can install the package repository by following this how to https://synocommunity.com/#easy-install or by downloading the package here : http://www.synocommunity.com/packages.
 
 You may have to change your open_basedir parameter like it's explained afterwards.
 
