@@ -68,46 +68,47 @@ You can enable the send to function in COPS by inserting the correct information
 
 copy the appropriate section from config_default.php in your config_local.php
 ```
-   /*
-     * Enable and configure Send To Kindle (or Email) feature.
-     *
-     * Don't forget to authorize the sender email you configured in your Kindle's  Approved Personal Document E-mail List.
-     *
-     * If you want to use a simple smtp server (provided by your ISP for example), you can configure it like that :
-     * $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.free.fr",
-     *                                           "smtp.username" => "",
-     *                                           "smtp.password" => "",
-     *                                           "smtp.secure"   => "",
-     *                                           "address.from"  => "cops@slucas.fr"
-     *                                           );
-     *
-     * For Gmail (ssl is mandatory) :
-     * $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.gmail.com",
-     *                                           "smtp.username" => "YOUR GMAIL ADRESS",
-     *                                           "smtp.password" => "YOUR GMAIL PASSWORD",
-     *                                           "smtp.secure"   => "ssl",
-     *                                           "address.from"  => "cops@slucas.fr"
-     *                                           );
-     */
-    $config['cops_mail_configuration'] = NULL;
+/*
+ * Enable and configure Send To Kindle (or Email) feature.
+ *
+ * Don't forget to authorize the sender email you configured in your Kindle's  Approved Personal Document E-mail List.
+ *
+ * If you want to use a simple smtp server (provided by your ISP for example), you can configure it like that :
+ * $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.free.fr",
+ *                                           "smtp.username" => "",
+ *                                           "smtp.password" => "",
+ *                                           "smtp.secure"   => "",
+ *                                           "address.from"  => "cops@slucas.fr"
+ *                                           );
+ *
+ * For Gmail (ssl is mandatory) :
+ * $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.gmail.com",
+ *                                           "smtp.username" => "YOUR GMAIL ADRESS",
+ *                                           "smtp.password" => "YOUR GMAIL PASSWORD",
+ *                                           "smtp.secure"   => "ssl",
+ *                                           "address.from"  => "cops@slucas.fr"
+ *                                           );
+ */
+ $config['cops_mail_configuration'] = NULL;
 ```
 
 remove the comments, you get that sort of config
 ```
-      $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.gmail.com",
-                                                "smtp.username" => "YOUR GMAIL ADRESS",
-                                                "smtp.password" => "YOUR GMAIL PASSWORD",
-                                                "smtp.secure"   => "ssl",
-                                                "address.from"  => "cops@slucas.fr"
-                                                );
+ $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.gmail.com",
+                                             "smtp.username" => "YOUR GMAIL ADRESS",
+                                             "smtp.password" => "YOUR GMAIL PASSWORD",
+                                             "smtp.secure"   => "ssl",
+                                             "address.from"  => "cops@slucas.fr"
+                                            );
 ```
 
-insert your own parameters
+insert your own parameters  
 save the file
 
 Tip : if you use Gmail to send email, you have to authorize external applications to use Gmail.
+(at first use, you could receive a security alert, it is normal if you did not activate the authorization before).
 
-you should see a mail icon appear to send mail.
+You should see a mail icon appear to send mail.
 the first time you click on it a dialog will appear to ask you what is the destination mail. After that this mail will be used for the rest of the session.
 you can parameter the destination mail in the configuration of Cops (click on the wrench icon at the bottom left)
 for example, see  
