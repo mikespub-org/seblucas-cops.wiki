@@ -62,6 +62,16 @@ You can also check this setting :
 
 As stated in the comment : it should only be filled when using Nginx. If you don't know if you're using Nginx or not then you're probably not running it so leave it empty.
 
+**How do I enable the send to function in COPS ?**
+
+You can enable the send to function in COPS by inserting the correct informations in your config file.
+
+copy the section from config-default.php in your config-local.php
+remove the marks that comment
+insert your own parameters
+
+Tip : if you use Gmail to send email, you have to authorize external applications to use Gmail.
+
 **After update my Synology's firmware to DSM 5, COPS is not working anymore**
 
 Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system. X-SendFile is also not working anymore and I still have doubts about URL Rewriting.
