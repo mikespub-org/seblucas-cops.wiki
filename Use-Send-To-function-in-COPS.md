@@ -11,6 +11,8 @@ Find how to activate this functionality in the [FAQ](https://github.com/seblucas
 Once it's done, crawl, search and send to your kindle is very easy !
 
 What you'll get on the information about a book...
+
+Click on the mail icon to send the ebook...
 ![informations about a book](https://cloud.githubusercontent.com/assets/972023/23558510/3a040f0e-0034-11e7-9342-da4a02beac94.png)
 other example
 ![informations about a book](https://cloud.githubusercontent.com/assets/972023/23558496/2b25a74a-0034-11e7-9a9f-ad931eaf3527.png)
