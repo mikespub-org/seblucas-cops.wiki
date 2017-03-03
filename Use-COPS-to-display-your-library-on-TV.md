@@ -1,12 +1,11 @@
 Do you want to show a book to someone ?
-
 Do you know it is possible to use COPS to display your library on TV ?
 
-How to 
-you need 
-COPS installed
-a smartphone or tablet that allows you to cast. you can also use your computer with chromecast extension installed.
-a chromecast connected to your TV.
+How to  
+you need  
+COPS installed  
+a smartphone or tablet that allows you to cast. you can also use your computer with chromecast extension installed  
+a chromecast connected to your TV  
 
 Cast your view of COPS on the TV.
 
