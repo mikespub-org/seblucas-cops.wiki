@@ -13,4 +13,6 @@ Cast your view of COPS on the TV.
 an example using MyReadings (based on COPS)
 ![library_on_TV](https://cloud.githubusercontent.com/assets/972023/23554058/be47a0d4-0023-11e7-94ca-89e1c23e2ead.jpg)
 
-Using the send to function, you can speak about a book and send it directly to someone !
+![book details](https://cloud.githubusercontent.com/assets/972023/23556619/7afbd84a-002d-11e7-81dc-96e9cf96ac2e.jpg)
+
+Using the send to function, you can speak about a book, show it and send it directly to your ereader !
