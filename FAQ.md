@@ -66,7 +66,7 @@ As stated in the comment : it should only be filled when using Nginx. If you don
 
 You can enable the send to function in COPS by inserting the correct informations in your config file.
 
-copy the section from config-default.php in your config-local.php
+copy the appropriate section from config-default.php in your config-local.php
 ```
    /*
      * Enable and configure Send To Kindle (or Email) feature.
@@ -92,7 +92,7 @@ copy the section from config-default.php in your config-local.php
     $config['cops_mail_configuration'] = NULL;
 ```
 
-remove the marks that comment, you get that sort of config
+remove the comments, you get that sort of config
 ```
       $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.gmail.com",
                                                 "smtp.username" => "YOUR GMAIL ADRESS",
