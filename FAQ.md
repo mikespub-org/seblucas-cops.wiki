@@ -66,7 +66,7 @@ As stated in the comment : it should only be filled when using Nginx. If you don
 
 You can enable the send to function in COPS by inserting the correct informations in your config file.
 
-copy the appropriate section from config-default.php in your config-local.php
+copy the appropriate section from config_default.php in your config_local.php
 ```
    /*
      * Enable and configure Send To Kindle (or Email) feature.
@@ -109,12 +109,11 @@ Tip : if you use Gmail to send email, you have to authorize external application
 
 you should see a mail icon appear to send mail.
 the first time you click on it a dialog will appear to ask you what is the destination mail. After that this mail will be used for the rest of the session.
-you can parameter the destination mail in the configuration of Cops (click on the "i" icon at the bottom left)
+you can parameter the destination mail in the configuration of Cops (click on the wrench icon at the bottom left)
 for example, see  
 http://cops-demo.slucas.fr/index.php?page=19
 
-Which format of the book is sent ?
-
+Which format of the book will be sent ?
 The rules are here :  
 https://github.com/seblucas/cops/blob/master/lib/Book.php#L265  
 from least interesting format to best interesting format (so MOBI is always prefered)
