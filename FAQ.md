@@ -92,7 +92,7 @@ copy the section from config-default.php in your config-local.php
     $config['cops_mail_configuration'] = NULL;
 ```
 
-remove the marks that comment
+remove the marks that comment, you get that sort of config
 ```
       $config['cops_mail_configuration'] = array( "smtp.host"     => "smtp.gmail.com",
                                                 "smtp.username" => "YOUR GMAIL ADRESS",
@@ -110,6 +110,7 @@ Tip : if you use Gmail to send email, you have to authorize external application
 you should see a mail icon appear to send mail.
 you can parameter the destination mail in the configuration of Cops (click on the "i" icon at the bottom left)
 for example, see
+http://cops-demo.slucas.fr/index.php?page=19
 
 
 **After update my Synology's firmware to DSM 5, COPS is not working anymore**
