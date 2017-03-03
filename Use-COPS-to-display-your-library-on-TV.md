@@ -1,7 +1,7 @@
 **Do you want to show a book to someone ?**
 **Do you know it is possible to use COPS to display your library on TV ?**
 
-**How to  **
+**How to**  
 you need  
 COPS installed  
 a smartphone or tablet that allows you to cast  
