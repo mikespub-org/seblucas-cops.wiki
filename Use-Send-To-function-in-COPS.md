@@ -17,3 +17,4 @@ Click on the mail icon to send the ebook...
 other example
 ![informations about a book](https://cloud.githubusercontent.com/assets/972023/23558496/2b25a74a-0034-11e7-9a9f-ad931eaf3527.png)
 
+Once it's done, open your Kindle, synchronize it and the new content will appear !
