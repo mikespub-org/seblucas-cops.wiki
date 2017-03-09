@@ -7,6 +7,8 @@ Because it is easier to crawl your library, the last fifty books or search a boo
 ![chrome_android](https://cloud.githubusercontent.com/assets/972023/23759359/dcfa3e60-04ec-11e7-8044-93adf9a9de00.jpg)
 
 of course, you need an ereader that supports Send To (Kindle).
+![kindlepaperwhite](https://cloud.githubusercontent.com/assets/972023/23759644/a3e1e74e-04ed-11e7-8242-1ef1b622abf4.jpg)
+
 
 Find how to activate this functionality in the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
 
