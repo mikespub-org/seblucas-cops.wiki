@@ -4,6 +4,8 @@
 
 Because it is easier to crawl your library, the last fifty books or search a book on your smartphone, your tablet or computer than on your ereader !
 
+![chrome_android](https://cloud.githubusercontent.com/assets/972023/23759359/dcfa3e60-04ec-11e7-8044-93adf9a9de00.jpg)
+
 of course, you need an ereader that supports Send To (Kindle).
 
 Find how to activate this functionality in the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
