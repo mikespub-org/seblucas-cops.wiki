@@ -5,7 +5,7 @@
 you need  
 COPS installed  
 a smartphone or tablet that allows you to cast  
-_you can also use your computer with chromecast extension installed _ 
+(you can also use your computer with chromecast extension installed)
 a chromecast connected to your TV  
 
 Cast your view of COPS on your chromecast, it will appear on the TV.
