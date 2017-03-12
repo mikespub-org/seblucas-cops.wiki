@@ -13,7 +13,9 @@ Find how to activate this functionality in the [FAQ](https://github.com/seblucas
 
 Once it's done, crawl, search and send to your kindle is very easy !
 
-What you'll get on the information about a book...
+What you'll get on the details page about an ebook...
+
+Do you want the send to functionality available directly in the book list ? [support this issue](https://github.com/seblucas/cops/issues/329) 
 
 Click on the mail icon to send the ebook...
 ![informations about a book](https://cloud.githubusercontent.com/assets/972023/23558510/3a040f0e-0034-11e7-9342-da4a02beac94.png)
