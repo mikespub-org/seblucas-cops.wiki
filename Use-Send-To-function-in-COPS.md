@@ -2,11 +2,12 @@
 
 **Do you know you can use the Send To function directly in COPS ?**
 
-Because it is easier to crawl your library, the last fifty books or search a book on your smartphone, your tablet or computer than on your ereader !
+Because it is easier to crawl your library, the last fifty books or search a book on your smartphone, your tablet or computer than on your ereader !  
+
+![smartphone with COPS interface](https://cloud.githubusercontent.com/assets/972023/23830925/38af720e-0716-11e7-899e-fbbec8b93fca.png)
 
 of course, you need an ereader that supports Send To (Kindle).
 ![kindlepaperwhite](https://cloud.githubusercontent.com/assets/972023/23759644/a3e1e74e-04ed-11e7-8242-1ef1b622abf4.jpg)
-
 
 Find how to activate this functionality in the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
 
