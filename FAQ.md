@@ -1,13 +1,19 @@
-**I use COPS with a Kobo e-reader and I can't download any books**
+## ## FAQ List
+
+[I use COPS with a Kobo e-reader and I can't download any books](#use-kobo)  
+[How do I protect my COPS library with user/password](#protect-with-user-password)  
+[Each time I install a new version of COPS, all my settings are lost](#new-version)
+
+<a name="use-kobo">**I use COPS with a Kobo e-reader and I can't download any books**</a>
 
 You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it work.
 
-**How do I protect my COPS library with user/password**
+<a name="protect-with-user-password">**How do I protect my COPS library with user/password**</a>
 
   * If you're using Apache then check at the bottom of .htaccess.
   * If you use any other browser, please google about enabling HTTP basic authentication.
 
-**Each time I install a new version of COPS, all my settings are lost**
+<a name="new-version">**Each time I install a new version of COPS, all my settings are lost**</a>
 
 You may have modified config_default.php and you shouldn't, all your settings should be in config_local.php which is never overwritten.
 
