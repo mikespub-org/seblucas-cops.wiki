@@ -1,11 +1,18 @@
 ## ## FAQ List
 
 [I use COPS with a Kobo e-reader and I can't download any books](#use-kobo)  
-[How do I protect my COPS library with user/password](#protect-with-user-password)  
-[Each time I install a new version of COPS, all my settings are lost](#new-version)
+[How do I protect my COPS library with user/password ?](#protect-with-user-password)  
+[Each time I install a new version of COPS, all my settings are lost](#new-version)  
+[With a specific device, I only see a gray screen. On my favorite desktop browser everything work as expected](#specific-device)  
+[I've password protected my COPS and I can't download books with my Android device](#password-no-download)  
+[I've password protected my COPS and my Kobo can't access it anymore](#password-no-access-KOBO)  
+[How do I use search in the HTML catalog](#search)  
+[COPS seems to work fine, I can download most of my ebooks but some fails](#issues-on-some-books)  
+[How do I enable the send to function in COPS ?](#sendto)  
+[After update my Synology's firmware to DSM 5, COPS is not working anymore](#update-DSM-synology)  
+[What packages are needed to run on FreeBSD](#packages-needed)  
 
-<a name="use-kobo">**I use COPS with a Kobo e-reader and I can't download any books**</a>
-
+<a name="use-kobo">**I use COPS with a Kobo e-reader and I can't download any books**</a>  
 You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it work.
 
 <a name="protect-with-user-password">**How do I protect my COPS library with user/password**</a>
@@ -17,36 +24,36 @@ You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it 
 
 You may have modified config_default.php and you shouldn't, all your settings should be in config_local.php which is never overwritten.
 
-**With a specific device, I only see a gray screen. On my favourite desktop browser everything work as expected**
+<a name="specific-device">**With a specific device, I only see a gray screen. On my favourite desktop browser everything work as expected**</a>
 
 A workaround has been added for Kindles and Sony PRS-TX.
 Cybook's browser don't handle HTML5 at all so the last working version of COPS is 0.4.0.
 
 In case your device is not listed above, please open an issue with the user agent of your device (check with http://whatsmyua.com/).
 
-**I've password protected my COPS and I can't download books with my Android device**
+<a name="password-no-download">**I've password protected my COPS and I can't download books with my Android device**</a>
 
 There's an old bug with Android about that. Long story short, you'll have to use an OPDS client to download your books (FBReaderJ for example).
 
-**I've password protected my COPS and my Kobo can't access it anymore**
+<a name="password-no-access-KOBO">**I've password protected my COPS and my Kobo can't access it anymore**</a>
 
 Kobo's browser don't support HTTP basic auth but you can use login.html as a workaround.
 
-**I've password protected my COPS and my Sony PRS-TX can't download any ebooks and I can't see any covers**
+<a name="password-no-access-sony">**I've password protected my COPS and my Sony PRS-TX can't download any ebooks and I can't see any covers**</a>
 
 Sony's browser don't like authentication while downloading books. You can check at the bottom of .htaccess for a workaround.
 
 Please note that Aldiko also has the same problem so please always try to remove authentication check before filing a bug.
 
-**How do I use search in the HTML catalog**
+<a name="search">**How do I use search in the HTML catalog**</a>
 
 You have to click on the cog wheel (top right).
 
-**COPS seems to work fine, I can download most of my ebooks but some fails**
+<a name="issues-on-some-books">**COPS seems to work fine, I can download most of my ebooks but some fails**</a>
 
 It may be because the file path stored on Calibre library is different from the actual path on disk (often a case difference). You can check your library with checkconfig.php?full=1.
 
-**COPS seems to be working correctly (I can see covers and book information) but I can't download books**
+<a name="download-issues">**COPS seems to be working correctly (I can see covers and book information) but I can't download books**</a>
 
 9 times out of 10, it's due to this setting in config_local.php :
 
@@ -68,7 +75,7 @@ You can also check this setting :
 
 As stated in the comment : it should only be filled when using Nginx. If you don't know if you're using Nginx or not then you're probably not running it so leave it empty.
 
-**How do I enable the send to function in COPS ?**
+<a name="sendto">**How do I enable the send to function in COPS ?**</a>
 
 You can enable the send to function in COPS by inserting the correct informations in your config file.
 
@@ -125,13 +132,13 @@ The rules are here :
 https://github.com/seblucas/cops/blob/master/lib/Book.php#L265  
 from least interesting format to best interesting format (so MOBI is always prefered)
 
-**After update my Synology's firmware to DSM 5, COPS is not working anymore**
+<a name="update-DSM-synology">**After update my Synology's firmware to DSM 5, COPS is not working anymore**</a>
 
 Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system. X-SendFile is also not working anymore and I still have doubts about URL Rewriting.
 
 You can try checking the "mssql" checkbox or if it doesn't work there is the [hard way](http://www.mobileread.com/forums/showpost.php?p=2785262&postcount=824)
 
-**What packages are needed to run on FreeBSD**
+<a name="packages-needed">**What packages are needed to run on FreeBSD**</a>
 
 In addition to following the setup instructions in the readme.md file with obvious changes since those are for Debian, not FreeBSD, the following packages need to be installed to get COPS working (assuming php56 is used):
 
