@@ -1,4 +1,4 @@
-<a name="top">## ## FAQ List</a>
+<a name="top">FAQ List</a>
 
 [I use COPS with a Kobo e-reader and I can't download any books](#use-kobo)  
 [How do I protect my COPS library with user/password ?](#protect-with-user-password)  
