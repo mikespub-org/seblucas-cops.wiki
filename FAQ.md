@@ -1,4 +1,4 @@
-## ## FAQ List
+<a name="top">## ## FAQ List</a>
 
 [I use COPS with a Kobo e-reader and I can't download any books](#use-kobo)  
 [How do I protect my COPS library with user/password ?](#protect-with-user-password)  
@@ -13,16 +13,22 @@
 [What packages are needed to run on FreeBSD](#packages-needed)  
 
 <a name="use-kobo">**I use COPS with a Kobo e-reader and I can't download any books**</a>  
-You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it work.
+You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it work.  
+
+[return to top](#top)
 
 <a name="protect-with-user-password">**How do I protect my COPS library with user/password**</a>
 
   * If you're using Apache then check at the bottom of .htaccess.
   * If you use any other browser, please google about enabling HTTP basic authentication.
 
+[return to top](#top)
+
 <a name="new-version">**Each time I install a new version of COPS, all my settings are lost**</a>
 
 You may have modified config_default.php and you shouldn't, all your settings should be in config_local.php which is never overwritten.
+
+[return to top](#top)
 
 <a name="specific-device">**With a specific device, I only see a gray screen. On my favourite desktop browser everything work as expected**</a>
 
@@ -31,13 +37,19 @@ Cybook's browser don't handle HTML5 at all so the last working version of COPS i
 
 In case your device is not listed above, please open an issue with the user agent of your device (check with http://whatsmyua.com/).
 
+[return to top](#top)
+
 <a name="password-no-download">**I've password protected my COPS and I can't download books with my Android device**</a>
 
 There's an old bug with Android about that. Long story short, you'll have to use an OPDS client to download your books (FBReaderJ for example).
 
+[return to top](#top)
+
 <a name="password-no-access-KOBO">**I've password protected my COPS and my Kobo can't access it anymore**</a>
 
 Kobo's browser don't support HTTP basic auth but you can use login.html as a workaround.
+
+[return to top](#top)
 
 <a name="password-no-access-sony">**I've password protected my COPS and my Sony PRS-TX can't download any ebooks and I can't see any covers**</a>
 
@@ -45,13 +57,19 @@ Sony's browser don't like authentication while downloading books. You can check 
 
 Please note that Aldiko also has the same problem so please always try to remove authentication check before filing a bug.
 
+[return to top](#top)
+
 <a name="search">**How do I use search in the HTML catalog**</a>
 
 You have to click on the cog wheel (top right).
 
+[return to top](#top)
+
 <a name="issues-on-some-books">**COPS seems to work fine, I can download most of my ebooks but some fails**</a>
 
 It may be because the file path stored on Calibre library is different from the actual path on disk (often a case difference). You can check your library with checkconfig.php?full=1.
+
+[return to top](#top)
 
 <a name="download-issues">**COPS seems to be working correctly (I can see covers and book information) but I can't download books**</a>
 
@@ -74,6 +92,8 @@ You can also check this setting :
 ```
 
 As stated in the comment : it should only be filled when using Nginx. If you don't know if you're using Nginx or not then you're probably not running it so leave it empty.
+
+[return to top](#top)
 
 <a name="sendto">**How do I enable the send to function in COPS ?**</a>
 
@@ -132,11 +152,15 @@ The rules are here :
 https://github.com/seblucas/cops/blob/master/lib/Book.php#L265  
 from least interesting format to best interesting format (so MOBI is always prefered)
 
+[return to top](#top)
+
 <a name="update-DSM-synology">**After update my Synology's firmware to DSM 5, COPS is not working anymore**</a>
 
 Starting with DSM5 Synology stopped providing mod_auth which was used in COPS authentication system. X-SendFile is also not working anymore and I still have doubts about URL Rewriting.
 
 You can try checking the "mssql" checkbox or if it doesn't work there is the [hard way](http://www.mobileread.com/forums/showpost.php?p=2785262&postcount=824)
+
+[return to top](#top)
 
 <a name="packages-needed">**What packages are needed to run on FreeBSD**</a>
 
@@ -153,3 +177,5 @@ In addition to following the setup instructions in the readme.md file with obvio
   * archivers/php56-zlib	
 
 _The above was tested on FreeBSD 10.3, Apache 2.4, mod_php56 (php 5.6)._
+
+[return to top](#top)
