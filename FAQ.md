@@ -1,16 +1,16 @@
-<a name="top">FAQ List</a>
+## **<a name="top">FAQ List</a>**
 
-[I use COPS with a Kobo e-reader and I can't download any books](#use-kobo)  
-[How do I protect my COPS library with user/password ?](#protect-with-user-password)  
-[Each time I install a new version of COPS, all my settings are lost](#new-version)  
-[With a specific device, I only see a gray screen. On my favorite desktop browser everything work as expected](#specific-device)  
-[I've password protected my COPS and I can't download books with my Android device](#password-no-download)  
-[I've password protected my COPS and my Kobo can't access it anymore](#password-no-access-KOBO)  
-[How do I use search in the HTML catalog](#search)  
-[COPS seems to work fine, I can download most of my ebooks but some fails](#issues-on-some-books)  
-[How do I enable the send to function in COPS ?](#sendto)  
-[After update my Synology's firmware to DSM 5, COPS is not working anymore](#update-DSM-synology)  
-[What packages are needed to run on FreeBSD](#packages-needed)  
+* [I use COPS with a Kobo e-reader and I can't download any books](#use-kobo)  
+* [How do I protect my COPS library with user/password ?](#protect-with-user-password)  
+* [Each time I install a new version of COPS, all my settings are lost](#new-version)  
+* [With a specific device, I only see a gray screen. On my favorite desktop browser everything work as expected](#specific-device)  
+* [I've password protected my COPS and I can't download books with my Android device](#password-no-download)  
+* [I've password protected my COPS and my Kobo can't access it anymore](#password-no-access-KOBO)  
+* [How do I use search in the HTML catalog](#search)  
+* [COPS seems to work fine, I can download most of my ebooks but some fails](#issues-on-some-books)  
+* [How do I enable the send to function in COPS ?](#sendto)  
+* [After update my Synology's firmware to DSM 5, COPS is not working anymore](#update-DSM-synology)  
+* [What packages are needed to run on FreeBSD](#packages-needed)  
 
 <a name="use-kobo">**I use COPS with a Kobo e-reader and I can't download any books**</a>  
 You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it work.  
