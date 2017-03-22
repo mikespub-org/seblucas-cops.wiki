@@ -11,7 +11,11 @@ of course, you need an ereader that supports Send To (Kindle).
 
 Find how to activate this functionality in the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
 
-Once it's done, crawl, search and send to your kindle is very easy !
+Consider using your smartphone or tablet and go to the e-library as the electronic action to go to a real library...
+Once there, connected to COPS interface, you choose your books, browse the interface or search for specific items and "grab" them, in an electronic way, you use sendto to mimick the action of taking the book and putting it in your bag. 
+When you have finished browsing your library, you can quit COPS interface...
+
+Now on your ereader, you simply turn it on and synchronize it and... TADA ! magic : the books appear !
 
 What you'll get on the details page about an ebook...
 
