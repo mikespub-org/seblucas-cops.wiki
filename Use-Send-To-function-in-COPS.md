@@ -9,6 +9,9 @@ Because it is easier to crawl your library, the last fifty books or search a boo
 of course, you need an ereader that supports Send To (Kindle).
 ![kindlepaperwhite](https://cloud.githubusercontent.com/assets/972023/23759644/a3e1e74e-04ed-11e7-8242-1ef1b622abf4.jpg)
 
+or an application on your smartphone or tablet, this application could be able to open the file received by mail. (like Aldiko for example)
+![aldiko-e-reader-android-2 0-2](https://cloud.githubusercontent.com/assets/972023/24704277/43236e12-1a07-11e7-963c-be48c77daad8.jpg)
+
 Find how to activate this functionality in the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
 
 Consider using your smartphone or tablet and go to the e-library as the electronic action to go to a real library...
