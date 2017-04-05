@@ -1,8 +1,8 @@
-**How to simplify COPS usage ?**
+**How to get the book you want on your ereader or application easily ?**
 
 **Do you know you can use the Send To function directly in COPS ?**
 
-Because it is easier to crawl your library, the last fifty books or search a book on your smartphone, your tablet or computer than on your ereader !  
+Because it is easier to crawl your library, the last fifty books or search a book on your smartphone, your tablet or computer than on your ereader !  Forget the blinking issues you get on your ereader web browser, forget the lag... Use the Send To function !
 
 ![smartphone with COPS interface](https://cloud.githubusercontent.com/assets/972023/23830925/38af720e-0716-11e7-899e-fbbec8b93fca.png)
 
