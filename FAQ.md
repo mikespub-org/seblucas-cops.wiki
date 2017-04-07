@@ -150,7 +150,12 @@ http://cops-demo.slucas.fr/index.php?page=19
 Which format of the book will be sent ?
 The rules are here :  
 https://github.com/seblucas/cops/blob/master/lib/Book.php#L265  
-from least interesting format to best interesting format (so MOBI is always prefered)
+from least interesting format to best interesting format (so MOBI is always prefered).
+
+How to deal with multiple kindle devices and addresses ?
+In order to clearly identify your kindle devices, you need to setup a name and a specific email for each device.
+As explained in the following page  
+https://www.amazon.com/gp/sendtokindle/email
 
 [return to top](#top)
 
