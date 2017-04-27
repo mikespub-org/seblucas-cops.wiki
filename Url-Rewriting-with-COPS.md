@@ -9,7 +9,9 @@ The Kobo eReader Touch's browser cannot download through php file (the extension
       }
 ```
     
- * Apache : Should work out of the box with the supplied .htaccess
+ * Apache : Should work out of the box with the supplied .htaccess in versions of Apache below 2.3.9. 
+            For newer versions of Apache you need to change **AllowOverride none** to **AllowOverride All** in an Apache config file.
+
  
  * Cherokee (Thanks to Christophe) :
    * Add a Behavior of type Regular Expression : `/cops/download/(.*)/.*\.(.*)$`
