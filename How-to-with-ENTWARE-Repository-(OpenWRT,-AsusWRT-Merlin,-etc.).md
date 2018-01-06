@@ -6,6 +6,7 @@ At this moment (Jan 2018) Optware has a too old version of the php engine, so yo
 
 ##Let's Start
 Install and update ENTWARE. ( ASUS WRT Merlin: https://github.com/RMerl/asuswrt-merlin/wiki/Entware , general: https://github.com/Entware-ng/Entware-ng/wiki )
+
 `opkg update`
 
 ## Prepare the Webserver
@@ -13,17 +14,22 @@ If you already have a webserver running, check if you have every packages. 99% p
 
 Install a webserver, I choose lighttpd, PHP7, and the other packages needed. The official guide of COPS doesn't report every package needed because was written for Debian Distribution witch inglobate many libraries in the "common", so you need some "extra" packages. 
 Should work also with the php built in webserver ( https://github.com/seblucas/cops/wiki/Howto---PhpEmbeddedServer , but at this moment isn't available via opkg )
+
 `opkg install php7 php7-fastcgi php7-mod-ctype php7-mod-dom php7-mod-gd php7-mod-intl php7-mod-json php7-mod-mbstring php7-mod-mcrypt php7-mod-pdo php7-mod-pdo-sqlite php7-mod-simplexml php7-mod-sqlite3 php7-mod-xml libxml2 php7-mod-fileinfo lighttpd lighttpd-mod-fastcgi libsqlite3`
+
 (Probably opkg will install some other packages as dependency for this)
 
 Configure lighttpd : (from: https://github.com/RMerl/asuswrt-merlin/wiki/Lighttpd-web-server-with-PHP-support-through-Entware )
-Code:
+
+
 `sed -i 's/#server.port                 = 81/server.port                 = 81/g' "/opt/etc/lighttpd/lighttpd.conf"`
 `sed -i "/server.upload-dirs*/cserver.upload-dirs          = ( \"/opt/tmp\" )" "/opt/etc/lighttpd/lighttpd.conf"`
+
 (For OpenWRT path see this: https://wiki.openwrt.org/doc/howto/http.lighttpd )
 
 And, finally, get PHP Working:
-Get PHP working:
+
+
 `cat >> /opt/etc/lighttpd/conf.d/30-fastcgi.conf  << EOF`
 `server.modules += ( "mod_fastcgi" )`
 `fastcgi.server = ( ".php" =>`
@@ -38,25 +44,31 @@ Get PHP working:
 `)`
 `)`
 `EOF`
-(Again, for OpenWRT adapt path)
+
+(Again, for OpenWRT and others adapt path)
 
 ##Install COPS!
 
 Get cops (example code for the 1.0.1 version):
+
 `cd /opt/share/www`
 `wget https://github.com/seblucas/cops/releases/download/1.0.1/cops-1.0.1.zip`
 `mkdir cops`
 `unzip cops-1.0.1.zip -d ./cops`
+
 ###URL Rewrite for KOBO:
 Adding mod-rewriter (useful for Kobo users) (from: https://github.com/seblucas/cops/wiki/Url-Rewriting-with-COPS ):
+
 `nano -w /opt/etc/lighttpd/conf.d/10-cops_rewrite.conf`
+
 With something like this (it's only one row), in my installation I put cops in /opt/var/share/cops/ (witch will be http://router.asus.com:81/cops) :
 
 `url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/fetch.php?data=&type=", "^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/fetch.php?data=&db=&type=")`
 
 ## Configure COPS:
-Ref: 
+
 `nano -w /opt/share/www/cops/config_local.php`
+
 put the absolute path of your calibre db in $config['calibre_directory'] , for example:
 
 `<?php`
@@ -69,7 +81,8 @@ For all available the variables, check the file config_local.php.example (and co
 If you want direct-download using Kobo you should also set $config['cops_use_url_rewriting'] to 1 (need for automatic download from your ebook-reader using onboard browser), put in the row before ?>
 
 `$config['cops_use_url_rewriting'] = "1";`
-and $config['cops_provide_kepub'] to 1 to have the ebook recognized as a Kepub (chaptered paging, statistics, ...), again in the row before ?> add:
+
+and $config['cops_provide_kepub'] to 1 to have the ebook recognized as a Kepub (chaptered paging, statistics, ...), again in the row before ?> add 
 
 `$config['cops_provide_kepub'] = "1";`
 
@@ -77,10 +90,12 @@ and $config['cops_provide_kepub'] to 1 to have the ebook recognized as a Kepub (
 Let's start the server!
 
 `/opt/etc/init.d/S80lighttpd restart`
+
 (again, example is for AsusWRT Merlin, correct to your path if you have another firmaware)
 
 Go to your router ip on the port you choose, such as; http://router.asus.com:81/cops/checkconfig.php , everything should be marked as "OK"
 ![](https://www.snbforums.com/attachments/cops-ok-png.11428/)
+
 ## Some consideration
 For standard use, (access, light addition, maintenance, reading and download) COPS is good, for heavy work, it's faster using direct Calibre.
 Remember to Stop the webserver to prevent users to work on the DB while it's open in Calibre!
@@ -95,6 +110,7 @@ Remember to Stop the webserver to prevent users to work on the DB while it's ope
 ##Will slow my router, my LAN, etc.
 It's possibile. It depends by your hardware, weight of the library, users, etc. 
 My RT-AC68U has usually this situation and I never encountered problem.
+
 `Skynet`
 `amule, torrent client`
 `QoS Adaptive`
