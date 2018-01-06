@@ -1,10 +1,11 @@
 ## Introduction and Preequisities
-This tutorial was developed on an Asus RT-AC68U with AsusWRT Merlin firmaware, but could be adapted to every router that uses Entware repo (opkg) with little modification. **This guide is for users who already have a little experience witch Linux system. Switch your mind on, don't be a sheep.**
+This tutorial was developed on an Asus RT-AC68U with AsusWRT Merlin firmaware, but could be adapted to every router that uses Entware repo (opkg) with little modification.
+This guide is for users who already have a little experience witch Linux system. **Switch your mind on, don't be a sheep.**
 
 You need: A router with ENTWARE repository activated and an hard-drive attached with your Calibre library, but if you are reading this tutorial probably you already have them.
 At this moment (Jan 2018) Optware has a too old version of the php engine, so you need to change and go to Entware.
 
-##Let's Start
+## Let's Start
 Install and update ENTWARE. ( ASUS WRT Merlin: https://github.com/RMerl/asuswrt-merlin/wiki/Entware , general: https://github.com/Entware-ng/Entware-ng/wiki )
 
 `opkg update`
@@ -47,7 +48,7 @@ And, finally, get PHP Working:
 
 (Again, for OpenWRT and others adapt path)
 
-##Install COPS!
+## Install COPS
 
 Get cops (example code for the 1.0.1 version):
 
@@ -77,7 +78,7 @@ put the absolute path of your calibre db in $config['calibre_directory'] , for e
 
 For all available the variables, check the file config_local.php.example (and config_default.php), for every one you want to modify set it into config_local.php at your desidered value, otherwise will lost the mod at the first update of COPS!
 
-###URL Rewrite for KOBO:
+### URL Rewrite for KOBO:
 If you want direct-download using Kobo you should also set $config['cops_use_url_rewriting'] to 1 (need for automatic download from your ebook-reader using onboard browser), put in the row before ?>
 
 `$config['cops_use_url_rewriting'] = "1";`
@@ -86,7 +87,7 @@ and $config['cops_provide_kepub'] to 1 to have the ebook recognized as a Kepub (
 
 `$config['cops_provide_kepub'] = "1";`
 
-##Fire!!
+## Ready? Go!
 Let's start the server!
 
 `/opt/etc/init.d/S80lighttpd restart`
@@ -96,7 +97,7 @@ Let's start the server!
 Go to your router ip on the port you choose, such as; http://router.asus.com:81/cops/checkconfig.php , everything should be marked as "OK"
 ![](https://www.snbforums.com/attachments/cops-ok-png.11428/)
 
-## Some consideration
+## Finally consideration
 For standard use, (access, light addition, maintenance, reading and download) COPS is good, for heavy work, it's faster using direct Calibre.
 Remember to Stop the webserver to prevent users to work on the DB while it's open in Calibre!
 1) Stop lighttpd server
@@ -107,7 +108,7 @@ Remember to Stop the webserver to prevent users to work on the DB while it's ope
 6) umount the share.
 6) Lunch lighttpd.
 
-##Will slow my router, my LAN, etc.
+## Will slow my router, my LAN, etc.?
 It's possibile. It depends by your hardware, weight of the library, users, etc. 
 My RT-AC68U has usually this situation and I never encountered problem.
 
@@ -124,4 +125,4 @@ My RT-AC68U has usually this situation and I never encountered problem.
 `CPU 1: 60%`
 `CPU 2: 40%~70%`
 
-My target was to consult and download eBooks directly from my Kindle without have to use a PC. When I add o make high-management of ebook I use Calibre on NFS.
+My target was to consult and download eBooks directly from my Kindle without have to use a PC. I got it. When I add o make high-management of ebook I use Calibre on NFS.
