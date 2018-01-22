@@ -141,6 +141,9 @@ save the file
 Tip : if you use Gmail to send email, you have to authorize external applications to use Gmail.
 (at first use, you could receive a security alert, it is normal if you did not activate the authorization before).
 
+Tip : if you use GMX to send mail, you have to manually activate POP/SMTP/IMAP functionality, by default it is deactivated.
+(at first use, you could receive a security mail, it is normal if you did not manually activate the functionality before).
+
 You should see a mail icon appear to send mail.
 the first time you click on it a dialog will appear to ask you what is the destination mail. After that this mail will be used for the rest of the session.
 you can parameter the destination mail in the configuration of Cops (click on the wrench icon at the bottom left)
