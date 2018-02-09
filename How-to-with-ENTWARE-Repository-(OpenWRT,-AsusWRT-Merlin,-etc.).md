@@ -98,7 +98,7 @@ Go to your router ip on the port you choose, such as; http://router.asus.com:81/
 ![](https://www.snbforums.com/attachments/cops-ok-png.11428/)
 
 ## Finally consideration
-For standard use, (access, light addition, maintenance, reading and download) COPS is good, for heavy work, it's faster using direct Calibre.
+For standard use (access, searching, reading and download) COPS is good, also from Kindle.
 Remember to Stop the webserver to prevent users to work on the DB while it's open in Calibre!
 1) Stop lighttpd server
 2) Mount the postion on your PC using NFS (with nolock option), or with SMB if NFS is not available (NFS is faster and safe, f.e. you could allow only one IP to connect to that share, to prevent multiple open)
@@ -109,20 +109,47 @@ Remember to Stop the webserver to prevent users to work on the DB while it's ope
 6) Lunch lighttpd.
 
 ## Will slow my router, my LAN, etc.?
-It's possibile. It depends by your hardware, weight of the library, users, etc. 
-My RT-AC68U has usually this situation and I never encountered problem.
-
-`Skynet`
-`amule, torrent client`
-`QoS Adaptive`
-`2 client via OpenVPN`
-`3 Client Wi-Fi 5G, one is looking a film in streaming`
-`4 client Wi-Fi 2.4G, one of them is an access point for the TV, SkyTV, TV Box ...`
-`2 client cabled`
-`I have a lot of rules for iptables`
-`HDD is shared by NFS, SMB and a server DLNA. NFS and SMB permantly mounted on some client...`
-`Used RAM: 220MB of 256MB`
-`CPU 1: 60%`
-`CPU 2: 40%~70%`
-
+It's possibile. It depends by your hardware, weight of the library, how many users will access at same time, etc. 
+On my RT-AC68U I never encountered problem.
 My target was to consult and download eBooks directly from my Kindle without have to use a PC. I got it. When I add o make high-management of ebook I use Calibre on NFS.
+
+If you need in COPS it's possible configure max contemporary users and thumbnail generation, to improve performance.
+Adjust to your needs this lines in cops/config_local.php could improve performance. This are mine, they're a little CPU aggressive...configure on your needs!
+
+`    /*
+     * Update Epub metadata before download
+     * 1 : Yes (enable)
+     * 0 : No
+     */
+    $config['cops_update_epub-metadata'] = "1";
+
+    /*
+     * Thumbnails are generated on-the-fly so it can be problematic on servers with slow CPU (Raspberry Pi, Dockstar, Piratebox, ...).
+     * This configuration item allow to customize how thumbnail will be generated
+     * "" : Generate thumbnail (CPU hungry)
+     * "1" : always send the full size image (Network hungry)
+     * any url : Send a constant image as the thumbnail (you can try "images/bookcover.png")
+     */
+    $config['cops_thumbnail_handling'] = "1";
+
+    /*
+     * Directory to keep resized thumbnails: allow to resize thumbnails only on first access, then use this cache.
+     * $config['cops_thumbnail_handling'] must be ""
+     * "" : don't cache thumbnail
+     * "/tmp/cache/" (example) : will generate thumbnails in /tmp/cache/
+     * BEWARE : it has to end with a /
+     */
+    $config['cops_thumbnail_cache_directory'] = "";
+    /*
+     * Max number of items per page
+     * -1 unlimited
+     */
+    $config['cops_max_item_per_page'] = "-1";
+
+    /*
+     * Number of recent books to show
+     */
+    $config['cops_recentbooks_limit'] = '50';
+
+
+`
