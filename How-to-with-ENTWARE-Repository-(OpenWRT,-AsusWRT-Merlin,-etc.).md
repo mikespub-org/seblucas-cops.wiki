@@ -1,4 +1,4 @@
-## Introduction and Preequisities
+## Introduction and Pre-requisities
 This tutorial was developed on an Asus RT-AC68U with AsusWRT Merlin firmaware, but could be adapted to every router that uses Entware repo (opkg) with little modification.
 This guide is for users who already have a little experience witch Linux system. **Switch your mind on, don't be a sheep.**
 
