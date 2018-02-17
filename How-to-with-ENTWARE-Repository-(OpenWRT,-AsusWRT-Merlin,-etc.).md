@@ -31,36 +31,38 @@ Configure lighttpd : (from: https://github.com/RMerl/asuswrt-merlin/wiki/Lighttp
 And, finally, get PHP Working:
 
 
-`cat >> /opt/etc/lighttpd/conf.d/30-fastcgi.conf  << EOF`
-`server.modules += ( "mod_scgi" )`
-`scgi.server = (`
-  `"/RPC2" =>`
-    `( "127.0.0.1" =>`
-     `(`
-        `"socket" => "/opt/var/rpc.socket",`
-        `"check-local" => "disable"`
-      `)`
-    `)`
-`)`
+`
+cat >> /opt/etc/lighttpd/conf.d/30-fastcgi.conf  << EOF
+server.modules += ( "mod_scgi" )
+scgi.server = (
+  "/RPC2" =>
+    ( "127.0.0.1" =>
+     (
+        "socket" => "/opt/var/rpc.socket",
+        "check-local" => "disable"
+      )
+    )
+)
 
-`server.modules += ( "mod_fastcgi" )`
-`fastcgi.server = (`
-  `".php" =>`
-    `( "localhost" =>`
-      `( "socket" => "/tmp/php-fcgi.sock",`
-        `"bin-path" => "/opt/bin/php-fcgi",`
-        `"max-procs" => 1,`
-        `"bin-environment" =>`
-          `( "PHP_FCGI_CHILDREN" => "1",`
-             `"PHP_FCGI_MAX_REQUESTS" => "100"`
-          `)`
-      `)`
-    `)`
-`)`
+server.modules += ( "mod_fastcgi" )
+fastcgi.server = (
+  ".php" =>
+    ( "localhost" =>
+      ( "socket" => "/tmp/php-fcgi.sock",
+        "bin-path" => "/opt/bin/php-fcgi",
+        "max-procs" => 1,
+        "bin-environment" =>
+          ( "PHP_FCGI_CHILDREN" => "1",
+             "PHP_FCGI_MAX_REQUESTS" => "100"
+          )
+      )
+    )
+)
 
-`server.port = 81`
+server.port = 81
 
-`EOF`
+EOF
+`
 
 (Again, for OpenWRT and others adapt path)
 If you have performance problem reduce PHP_FCGI_MAX_REQUESTS and PHP_FCGI_CHILDREN values.  
@@ -89,9 +91,11 @@ With something like this (it's only one row), in my installation I put cops in /
 
 put the absolute path of your calibre db in $config['calibre_directory'] , for example:
 
-`<?php`
-`$config['calibre_directory'] = '/tmp/mnt/NAS/calibre/BiblioNAS/';`
-`?>`
+`
+<?php
+$config['calibre_directory'] = '/tmp/mnt/NAS/calibre/BiblioNAS/';
+?>
+`
 
 For all available variables, check the file config_local.php.example (and config_default.php), for every one you want to modify set it into config_local.php at your desired value, otherwise will lose the mod at the first update of COPS!
 
