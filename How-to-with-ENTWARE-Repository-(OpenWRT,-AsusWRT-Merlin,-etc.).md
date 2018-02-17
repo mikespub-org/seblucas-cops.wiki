@@ -16,53 +16,53 @@ If you already have a webserver running, check if you have every package. 99% pr
 Install a webserver, I choose lighttpd, PHP7, and the other packages needed. The official guide of COPS doesn't report every package needed because was written for Debian Distribution witch inglobate many libraries in the "common", so you need some "extra" packages. 
 Should work also with the php built in webserver ( https://github.com/seblucas/cops/wiki/Howto---PhpEmbeddedServer , but at this moment isn't available via opkg )
 
-`opkg install php7 php7-fastcgi php7-mod-ctype php7-mod-dom php7-mod-gd php7-mod-intl php7-mod-json php7-mod-mbstring php7-mod-mcrypt php7-mod-pdo php7-mod-pdo-sqlite php7-mod-simplexml php7-mod-sqlite3 php7-mod-xml libxml2 php7-mod-fileinfo lighttpd lighttpd-mod-fastcgi libsqlite3 php7-mod-xmlwriter`
+	opkg install php7 php7-fastcgi php7-mod-ctype php7-mod-dom php7-mod-gd php7-mod-intl php7-mod-json php7-mod-mbstring php7-mod-mcrypt php7-mod-pdo php7-mod-pdo-sqlite php7-mod-simplexml php7-mod-sqlite3 php7-mod-xml libxml2 php7-mod-fileinfo lighttpd lighttpd-mod-fastcgi libsqlite3 php7-mod-xmlwriter
 
 (Probably opkg will install some other packages as dependency for this)
 
 Configure lighttpd : (from: https://github.com/RMerl/asuswrt-merlin/wiki/Lighttpd-web-server-with-PHP-support-through-Entware )
 
 
-`sed -i 's/#server.port                 = 81/server.port                 = 81/g' "/opt/etc/lighttpd/lighttpd.conf"`
-`sed -i "/server.upload-dirs*/cserver.upload-dirs          = ( \"/opt/tmp\" )" "/opt/etc/lighttpd/lighttpd.conf"`
+	sed -i 's/#server.port                 = 81/server.port                 = 81/g' "/opt/etc/lighttpd/lighttpd.conf"
+	sed -i "/server.upload-dirs*/cserver.upload-dirs          = ( \"/opt/tmp\" )" "/opt/etc/lighttpd/lighttpd.conf"
 
 (For OpenWRT path see this: https://wiki.openwrt.org/doc/howto/http.lighttpd )
 
 And, finally, get PHP Working:
 
 
-`
+
 	cat >> /opt/etc/lighttpd/conf.d/30-fastcgi.conf  << EOF
 	server.modules += ( "mod_scgi" )
 	scgi.server = (
-		"/RPC2" =>
-				( "127.0.0.1" =>
-					(
-								"socket" => "/opt/var/rpc.socket",
-								"check-local" => "disable"
-						)
-				)
+	"/RPC2" =>
+		( "127.0.0.1" =>
+		(
+					"socket" => "/opt/var/rpc.socket",
+							"check-local" => "disable"
+					)
+			)
 	)
 
 	server.modules += ( "mod_fastcgi" )
 	fastcgi.server = (
 		".php" =>
-				( "localhost" =>
-						( "socket" => "/tmp/php-fcgi.sock",
-								"bin-path" => "/opt/bin/php-fcgi",
-								"max-procs" => 1,
-								"bin-environment" =>
-										( "PHP_FCGI_CHILDREN" => "1",
-													"PHP_FCGI_MAX_REQUESTS" => "100"
-										)
-						)
+			( "localhost" =>
+					( "socket" => "/tmp/php-fcgi.sock",
+						"bin-path" => "/opt/bin/php-fcgi",
+						"max-procs" => 1,
+						"bin-environment" =>
+								( "PHP_FCGI_CHILDREN" => "1",
+									"PHP_FCGI_MAX_REQUESTS" => "100"
+							)
 				)
+		)
 	)
 
 	server.port = 81
 
 	EOF
-`
+
 
 (Again, for OpenWRT and others adapt path)
 If you have performance problem reduce PHP_FCGI_MAX_REQUESTS and PHP_FCGI_CHILDREN values.  
@@ -71,35 +71,35 @@ If you have performance problem reduce PHP_FCGI_MAX_REQUESTS and PHP_FCGI_CHILDR
 
 Get cops (example code for the 1.0.1 version):
 
-`cd /opt/share/www`
-`wget https://github.com/seblucas/cops/releases/download/1.0.1/cops-1.0.1.zip`
-`mkdir cops`
-`unzip cops-1.0.1.zip -d ./cops`
+	cd /opt/share/www
+	wget https://github.com/seblucas/cops/releases/download/1.0.1/cops-1.0.1.zip
+	mkdir cops
+	unzip cops-1.0.1.zip -d ./cops
 
-###URL Rewrite for KOBO:
+**_URL Rewrite for KOBO:_**
 Adding mod-rewriter (useful for Kobo users) (from: https://github.com/seblucas/cops/wiki/Url-Rewriting-with-COPS ):
 
-`nano -w /opt/etc/lighttpd/conf.d/10-cops_rewrite.conf`
+	nano -w /opt/etc/lighttpd/conf.d/10-cops_rewrite.conf
 
 With something like this (it's only one row), in my installation I put cops in /opt/var/share/cops/ (witch will be http://router.asus.com:81/cops) :
 
-`url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/fetch.php?data=&type=", "^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/fetch.php?data=&db=&type=")`
+	url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/fetch.php?data=&type=", "^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/fetch.php?data=&db=&type=")
 
 ## Configure COPS:
 
-`nano -w /opt/share/www/cops/config_local.php`
+	nano -w /opt/share/www/cops/config_local.php
 
 put the absolute path of your calibre db in $config['calibre_directory'] , for example:
 
-`
-<?php
-$config['calibre_directory'] = '/tmp/mnt/NAS/calibre/BiblioNAS/';
-?>
-`
+
+	<?php
+	$config['calibre_directory'] = '/tmp/mnt/NAS/calibre/BiblioNAS/';
+	?>
+
 
 For all available variables, check the file config_local.php.example (and config_default.php), for every one you want to modify set it into config_local.php at your desired value, otherwise will lose the mod at the first update of COPS!
 
-### URL Rewrite for KOBO:
+**_URL Rewrite for KOBO:_**
 If you want direct-download using Kobo you should also set $config['cops_use_url_rewriting'] to 1 (need for automatic download from your ebook-reader using onboard browser), put in the row before ?>
 
 `$config['cops_use_url_rewriting'] = "1";`
@@ -111,7 +111,7 @@ and $config['cops_provide_kepub'] to 1 to have the ebook recognized as a Kepub (
 ## Ready? Go!
 Let's start the server!
 
-`/opt/etc/init.d/S80lighttpd restart`
+	/opt/etc/init.d/S80lighttpd restart
 
 (again, example is for AsusWRT Merlin, correct to your path if you have another firmware)
 
@@ -137,7 +137,7 @@ My target was to consult and download eBooks directly from my Kindle without hav
 If you need in COPS it's possible to configure something about thumbnail generation and handling, to improve performance, listing, etc. 
 Adjust to your needs this lines in cops/config_local.php could improve performance. This is mine, they're a little CPU aggressive...configure on your needs!
 
-`    /*
+   /*
 					* Update Epub metadata before download
 					* 1 : Yes (enable)
 					* 0 : No
@@ -172,5 +172,5 @@ Adjust to your needs this lines in cops/config_local.php could improve performan
 					*/
 				$config['cops_recentbooks_limit'] = '50';
 
-`
+
 In webserver you could work on max contemporary access and call (see lighttpd man page), p.e. reducing PHP_FCGI_MAX_REQUESTS values in /opt/etc/lighttpd/conf.d/30-fastcgi.conf.
