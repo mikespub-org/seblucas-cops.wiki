@@ -19,4 +19,6 @@ $ cat config_local.php
 $ php -S 192.168.0.3:8080
 ``` 
 
+Note that storing your Calibre library inside COPS'directory is a bad idea for security so this should only be done on a safe LAN.
+
 Thanks to [progandy](https://github.com/progandy) for the [idea](https://github.com/seblucas/cops/issues/160).
