@@ -19,14 +19,14 @@ server {
           break;
         }
 
-        #Can break loading the images - if you don't see anything, comment
-        location ~ ^/images.*\.(gif|png|ico|jpg)$ {
-                expires 31d;
-        }
-        #Can also break loading the images, comment if it happens
-        location ~ .(js|css|eot|svg|woff|ttf)$ {
-                expires 31d;
-        }
+    #Can break loading the images - if you don't see anything, comment
+    location ~ ^/images.*\.(gif|png|ico|jpg)$ {
+          expires 31d;
+    }
+    #Can also break loading the images, comment if it happens
+    location ~ .(js|css|eot|svg|woff|ttf)$ {
+          expires 31d;
+    }
 
     #Not necessarily correct, it depends on distro.
     location ~ \.php$ {
