@@ -1,1 +1,0 @@
-Grande biblioteca virtual para estudos e pesquisa de livros, dicionários, enciclopédias, comentários bíblicos e bíblias.
