@@ -25,8 +25,11 @@ From here you can continue with the **Common steps** as described below
 
 1. Log into your NAS via SSH and go to the web folder: `cd /volume1/web`
 2. Become super-user by issueing `sudo -i`
-3. Clone the COPS repository, by issueing `git clone https://github.com/seblucas/cops`
-4. Change ownership of the COPS directory by issueing `chown -R http:http cops`
+3. Download the COPS repository, by issueing `wget https://github.com/seblucas/cops/releases/download/1.1.3/cops-1.1.3.zip`. You can change the URL when the release of COPS is upgraded.
+4. Unzip the zip file with `7z x cops-1.1.3.zip -ocops`
+5. Change ownership of the COPS directory by issueing `chown -R http:http cops`
+6. Change rights of the COPS directory by issuing `chmod -R 700 cops`
+7. Start configuring your server
 
 Proceed with the **Common steps** as described below
 
