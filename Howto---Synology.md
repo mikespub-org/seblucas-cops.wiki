@@ -1,9 +1,13 @@
 # COPS on Synology
-This Howto describes how COPS can be installed on a Synology NAS box
+This Howto describes how COPS can be installed on a Synology NAS box. You can use one of the following options:
+1. Via Synology package
+2. Via SSH
+3. Via Docker container
 
-# Synology package
 
-A package is available though http://www.synocommunity.com/.
+# Synology package (deprecated)
+
+A package is available though http://www.synocommunity.com/ but the package is not actively maintained.
 
 You can install the package repository by following this how to https://synocommunity.com/#easy-install or by downloading the package here : http://www.synocommunity.com/packages.
 
@@ -12,6 +16,19 @@ You may have to change your open_basedir parameter like it's explained afterward
 > If you're using _DSM 5_ please read the [FAQ](https://github.com/seblucas/cops/wiki/FAQ).
 
 > if you're using _DSM 6_: Install package "Web Station", the settings are there AND give the group http read access to the ebooks shared folder.
+
+From here you can continue with the **Common steps** as described below
+
+
+
+# Via SSH
+
+1. Log into your NAS via SSH and go to the web folder: `cd /volume1/web`
+2. Become super-user by issueing `sudo -i`
+3. Clone the COPS repository, by issueing `git clone https://github.com/seblucas/cops
+4. Change ownership of the COPS directory by issueing `chown -R http:http cops`
+
+Proceed with the **Common steps** as described below
 
 # Common steps
 **1) On Synology, enable Web Station**
@@ -71,5 +88,8 @@ For more info, see the following post:
 7. Copy from: none
 8. Apply to: All
 9. Permissions: Check every box under 'READ'
+
+# Via Docker container
+Follow the instructions here: https://hub.docker.com/r/linuxserver/cops/
 
 
