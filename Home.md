@@ -5,7 +5,7 @@ The software is no longer maintained by the original, and only, developer since 
 Since July 2023, you can find a forked version, with some latest updates to issues and new features, on this personal fork: 
 * [COPS for PHP 8.x] https://github.com/mikespub-org/seblucas-cops
 
-Note this is just a personal fork, feel free to use it, collaborate or contribute, but don't expect full support.
+Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use it, collaborate or contribute, but don't expect full support.
 
 
 
