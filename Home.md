@@ -1,3 +1,12 @@
+# End of Life (EOL)  
+The software is no longer maintained by the original developer since October 2019 and this github has no more updates.
+
+## New releases
+Since July 2023, you can find latest software developments and collaborate and contribute to this fork: 
+[COPS for PHP 8.x] https://github.com/mikespub-org/seblucas-cops
+
+
+
 # COPS aka Calibre OPDS (and HTML) PHP Server
 ## Why ?
 
