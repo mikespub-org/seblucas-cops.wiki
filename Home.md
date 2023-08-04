@@ -1,5 +1,5 @@
 # End of Life (EOL)  
-The software is no longer maintained by the original, and only, developer since October 2019. Latest version is v.1.1.3. This software repository has no more updates.
+The software is no longer maintained by the original (and only) developer since October 2019. Latest version is v.1.1.3. This software repository has no more updates.
 
 ## New releases
 Since July 2023, you can find a forked version, with some latest updates to issues and new features, on this personal fork: 
