@@ -1,6 +1,3 @@
-# End of Life (EOL)  
-The software is no longer maintained by the original (and only) developer since October 2019. Latest version is v.1.1.3. This software repository has no more updates.
-
 ## New releases
 Since July 2023, you can find a forked version that works with PHP8, including some issues fixes and new features, on his personal fork: 
 * [COPS for PHP 8.x] https://github.com/mikespub-org/seblucas-cops
