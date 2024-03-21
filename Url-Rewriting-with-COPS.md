@@ -1,4 +1,4 @@
-The Kobo eReader Touch's browser cannot download through php file (the extension has to be known). To allow downloading on this eReader, you must enable Url Rewriting (cops_use_url_rewriting).
+The Kobo eReader Touch's browser cannot download through php file (the extension has to be known). To allow downloading on this eReader, you must enable Url Rewriting (cops_use_url_rewriting) in `config_local.php`. Additionally, you might need to add some additional lines to the configuration of your http server.
 
  * Nginx :
 ``` 
