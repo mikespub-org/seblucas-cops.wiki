@@ -4,7 +4,9 @@ Since July 2023, you can find a forked version that works with PHP8, including s
 
 Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use it, collaborate or contribute, but don't expect full support.
 
+## New Wiki pages
 
+* 2024-05-05 [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
 
 # COPS aka Calibre OPDS (and HTML) PHP Server
 ## Why ?
