@@ -10,12 +10,19 @@
 ```mermaid
 flowchart LR
   client((Internet))
-  proxy[Reverse Proxy\nhttps://www.site.com/]
+  proxy[Reverse Proxy\nhttps://cops.site.com/]
   cops[COPS\nhttp://127.0.0.1:8080/]
   client --> proxy --> cops
 ```
 
 No change needed in `config_local.php`
+
+If you want to enforce going via reverse proxy, specify `cops_full_url` in `config_local.php`:
+
+```php
+// specify with full host url
+$config['cops_full_url'] = 'https://cops.site.com/';
+```
 
 ## Simple with COPS accessible in "subdirectory"
 
