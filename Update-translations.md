@@ -18,7 +18,7 @@ https://gitlocalize.com/repo/9640
 
 ## Roles
 To help translate you just need to login to Gitlocalize translation site with your GITHUB account. 
-The translation work will be included in COPPS only after approval by each language proofreader (specific language) or by an Admin (all languages). 
+The translation work will be included in COPS only after approval by each language proofreader (specific language) or by an Admin (all languages). 
 
 - Translator role:    
     Can translate any language AND create a "Review Request".    
