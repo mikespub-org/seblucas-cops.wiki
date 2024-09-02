@@ -57,18 +57,39 @@ Switching to Route URLs gives us nicer-looking URLs, and it will allow us to use
 
 ## Endpoints, Handlers & Output
 
-Name | Endpoint | Handler | Output
------|----------|---------|--------
-index | index.php | HtmlHandler | HtmlRenderer
-json | getJSON.php | JsonHandler | JsonRenderer
-feed | feed.php | FeedHandler | OpdsRenderer
-fetch | fetch.php | FetchHandler | FileRenderer
-read | epubreader.php | ReadHandler | EPubReader
-epubfs | epubfs.php | EpubFsHandler | =
-zipfs | zipfs.php | ZipFsHandler | =
-...
+Name | Endpoint | Handler | Output | Pages
+-----|----------|---------|--------| -------
+index | index.php | HtmlHandler | HtmlRenderer | yes
+json | getJSON.php | JsonHandler | JsonRenderer | yes
+feed | feed.php | FeedHandler | OpdsRenderer | yes
+fetch | fetch.php | FetchHandler | FileRenderer | -
+read | epubreader.php | ReadHandler | EPubReader | -
+epubfs | epubfs.php | EpubFsHandler | = | -
+zipfs | zipfs.php | ZipFsHandler | = | -
+... | | | | 
+restapi | restapi.php | RestApiHandler | RestApi | partial
 
-## Pages, Calibre & Model
+All Handlers have a static `getRoutes()` method to define the Routes they support with the Framework.
+
+Their `handle($request)` method will analyze the Request parameters and call the Output renderer to prepare the Response.
+
+With Handlers using Pages, the current page is retrieved to be rendered further:
+```php
+$currentPage = PageId::getPage($page, $request);
+```
+
+## Routes, Pages & Calibre
+
+Route | PageId | Value | Page | Calibre
+------|--------|-------|------|--------
+/index | INDEX | index | PageIndex | *
+/authors | ALL_AUTHORS | 1 | PageAllAuthors | BaseList[Author]
+/authors/{id} | AUTHOR_DETAIL | 3 | PageAuthorDetail | Author
+/books | ALL_BOOKS | 4 | PageAllBooks | BookList
+/books/{id} | BOOK_DETAIL | 13 | PageBookDetail | Book
+... | 
+
+## Entry & Link Model
 
 TODO
 
