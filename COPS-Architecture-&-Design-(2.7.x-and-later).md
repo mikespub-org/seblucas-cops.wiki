@@ -19,29 +19,29 @@ flowchart LR
   output[Output]
   response((Response))
   request --> endpoints --> framework --> handlers --> output --> response
-  click framework "https://github.com/mikespub-org/seblucas-cops/tree/main/src"
-  click handlers "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Handlers"
-  click output "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Output"
+  click framework "https://github.com/mikespub-org/seblucas-cops/tree/main/src" _blank
+  click handlers "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Handlers" _blank
+  click output "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Output" _blank
 ```
 
 The HTML/JSON and OPDS Output is still organized in Pages, each related to Calibre entities, and mapped to a common entry/link Model. These models are then enriched and rendered as needed for all HTML/JSON pages or OPDS feeds.
 
 ```mermaid
 flowchart LR
-  pages[Pages<br><br>page=...]
-  calibre[Calibre<br>Entity<br>id=...]
-  model[Model<br><br>entries & links]
+  pages[Pages]
+  calibre[Calibre Entity]
+  model[Model Entries & Links]
   pages --> calibre --> model
-  click pages "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Pages"
-  click calibre "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Calibre"
-  click model "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Model"
+  click pages "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Pages" _blank
+  click calibre "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Calibre" _blank
+  click model "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Model" _blank
 ```
 
 ## Framework & Input
 
 The Framework was introduced in COPS 2.7.0 to move all custom code from the Endpoint scripts to dedicated Handlers.
 
-Endpoint scripts now all share the same minimal code:
+Endpoint scripts in COPS 2.x now all share the same minimal code:
 ```php
 use SebLucas\Cops\Framework;
 
@@ -49,7 +49,7 @@ require_once __DIR__ . '/config.php';
 
 Framework::run('...');
 ```
-and they are only differentiated by the `name` of the handler to be called. With COPS 3.x this code is replaced with a redirect to `index.php/name`
+and they are only differentiated by the `name` of the handler to be called. With COPS 3.1.x this code is replaced with a redirect to `index.php/name` and they will be permanently removed in a future 3.2.x release.
 
 Within the Framework, the run() method is equally simple and basically covers the following steps:
 1. get Request based on input
@@ -59,7 +59,7 @@ Within the Framework, the run() method is equally simple and basically covers th
 
 In COPS 2.x both old-style URL parameters (getJSON.php?page=...&id=...) and new-style Route URLs (/authors/...) are supported by the Framework.
 
-COPS 3.x will enable Route URLs by default. This gives us nicer-looking URLs, and it allows us to use a single front controller.
+COPS 3.x enables Route URLs by default. This gives us nicer-looking URLs, and it allows us to use a single front controller.
 
 ## Endpoints, Handlers & Output
 
@@ -98,12 +98,31 @@ Route | PAGE_ID | Page # | Pages | Calibre
 Routes for pages are defined in `PageHandler::getRoutes()` and used by both `HtmlHandler` and `JsonHandler`.
 Other routes are defined in the corresponding handlers.
 
-The PAGE_ID and page=... values are defined in `PageId`
+The PAGE_ID and page=... values are defined in `PageId` and correspond to one of the Pages. Pages cover a particular Calibre entity like Author, Book etc. or a list of entities. Generic features like About or Customize are handled by their own Pages. 
+
+The Pages will use the `getEntries()` method to collect all the entries that will then be Output by the `HtmlRenderer`, `JsonRenderer` or `OpdsRenderer`.
 
 ## Entry & Link Model
+
+The Entry and Link Model was initially meant to map Calibre entities to a common model aligned with the [OPDS Catalog 1.2](https://specs.opds.io/opds-1.2) specification.
+
+This makes a distinction between *Navigation* feeds where entries point to other feeds, and *Acquisition* feeds where entries refer to a particular book.
+
+And each link in both feeds and entries must have a particular *type*, that identifies whether it points to a navigation or acquisition feed, to an acquisition (download), or an image, thumbnail etc.
+
+The Pages above will return an array of entries that are either `Entry` (e.g. ALL_AUTHORS has entries for AUTHOR_DETAIL) or `EntryBook` (e.g. AUTHOR_DETAIL has entries for BOOK_DETAIL). And each Entry has an array of links of a type that refers to a feed, download, image, related items etc.
+
+The `OpdsRenderer` will then turn this into an OPDS 1.2 compliant XML Output - happy ending to all :-)
+
+When COPS needs to generate HTML/JSON output things get a bit more complicated, as people want to see more than OPDS links & entries in their browser.
+So `JsonRenderer` starts enriching these with more data from the original Calibre entities, and you get some weird Model in the middle that only makes sense for OPDS - not so happy ending :-(
 
 TODO
 
 ## Templates
 
 doT & Twig
+
+## Dependencies
+
+TODO
