@@ -4,9 +4,14 @@ Since July 2023, you can find a forked version that works with PHP8, including s
 
 Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use it, collaborate or contribute, but don't expect full support.
 
-## New Wiki pages
+## New or updated Wiki pages
 
+* 2024-09-04 [COPS Architecture & Design (2.7.x and later)](https://github.com/mikespub-org/seblucas-cops/wiki/COPS-Architecture-&-Design-(2.7.x-and-later))
+* 2024-06-06 [Update translations](https://github.com/mikespub-org/seblucas-cops/wiki/Update-translations)
 * 2024-05-05 [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
+* 2024-03-21 [Url Rewriting with COPS](https://github.com/mikespub-org/seblucas-cops/wiki/Url-Rewriting-with-COPS)
+* 2023-09-24 [Home Assistant COPS Add‐on](https://github.com/mikespub-org/seblucas-cops/wiki/Home-Assistant-COPS-Add%E2%80%90on)
+* 2023-09-24 [New sorting & filtering options in OPDS catalog](https://github.com/mikespub-org/seblucas-cops/wiki/New-sorting-&-filtering-options-in-OPDS-catalog)
 
 # COPS aka Calibre OPDS (and HTML) PHP Server
 ## Why ?
