@@ -19,16 +19,22 @@ flowchart LR
   output[Output]
   response((Response))
   request --> endpoints --> framework --> handlers --> output --> response
+  click framework "https://github.com/mikespub-org/seblucas-cops/tree/main/src"
+  click handlers "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Handlers"
+  click output "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Output"
 ```
 
 The HTML/JSON and OPDS Output is still organized in Pages, each related to Calibre entities, and mapped to a common entry/link Model. These models are then enriched and rendered as needed for all HTML/JSON pages or OPDS feeds.
 
 ```mermaid
 flowchart LR
-  pages[Pages\n\npage=...]
-  calibre[Calibre\nEntity\nid=...]
-  model[Model\n\nentries & links]
+  pages[Pages<br><br>page=...]
+  calibre[Calibre<br>Entity<br>id=...]
+  model[Model<br><br>entries & links]
   pages --> calibre --> model
+  click pages "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Pages"
+  click calibre "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Calibre"
+  click model "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Model"
 ```
 
 ## Framework & Input
@@ -43,7 +49,7 @@ require_once __DIR__ . '/config.php';
 
 Framework::run('...');
 ```
-and they are only differentiated by the `name` of the handler to be called.
+and they are only differentiated by the `name` of the handler to be called. With COPS 3.x this code is replaced with a redirect to `index.php/name`
 
 Within the Framework, the run() method is equally simple and basically covers the following steps:
 1. get Request based on input
@@ -51,14 +57,14 @@ Within the Framework, the run() method is equally simple and basically covers th
 3. get Handler
 4. let Handler handle the Request
 
-At the moment both old-style URL parameters (getJSON.php?page=...&id=...) and new-style Route URLs (/authors/...) are supported by the Framework.
+In COPS 2.x both old-style URL parameters (getJSON.php?page=...&id=...) and new-style Route URLs (/authors/...) are supported by the Framework.
 
-Switching to Route URLs gives us nicer-looking URLs, and it will allow us to use a single front controller at some point in the future too.
+COPS 3.x will enable Route URLs by default. This gives us nicer-looking URLs, and it allows us to use a single front controller.
 
 ## Endpoints, Handlers & Output
 
-Name | Endpoint | Handler | Output | Pages
------|----------|---------|--------| -------
+Name | 2.x Endpoint | Handlers | Output | Pages
+-----|--------------|----------|--------| -------
 index | index.php | HtmlHandler | HtmlRenderer | yes
 json | getJSON.php | JsonHandler | JsonRenderer | yes
 feed | feed.php | FeedHandler | OpdsRenderer | yes
@@ -80,14 +86,19 @@ $currentPage = PageId::getPage($page, $request);
 
 ## Routes, Pages & Calibre
 
-Route | PageId | Value | Page | Calibre
-------|--------|-------|------|--------
+Route | PAGE_ID | Page # | Pages | Calibre
+------|---------|--------|-------|--------
 /index | INDEX | index | PageIndex | *
 /authors | ALL_AUTHORS | 1 | PageAllAuthors | BaseList[Author]
 /authors/{id} | AUTHOR_DETAIL | 3 | PageAuthorDetail | Author
 /books | ALL_BOOKS | 4 | PageAllBooks | BookList
 /books/{id} | BOOK_DETAIL | 13 | PageBookDetail | Book
 ... | 
+
+Routes for pages are defined in `PageHandler::getRoutes()` and used by both `HtmlHandler` and `JsonHandler`.
+Other routes are defined in the corresponding handlers.
+
+The PAGE_ID and page=... values are defined in `PageId`
 
 ## Entry & Link Model
 
