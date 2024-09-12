@@ -29,7 +29,7 @@ The HTML/JSON and OPDS Output is still organized in Pages, each related to Calib
 ```mermaid
 flowchart LR
   pages[Pages]
-  calibre[Calibre Entity]
+  calibre[Calibre Entities]
   model[Model Entries & Links]
   pages --> calibre --> model
   click pages "https://github.com/mikespub-org/seblucas-cops/tree/main/src/Pages" _blank
@@ -106,9 +106,9 @@ The Pages will use the `getEntries()` method to collect all the entries that wil
 
 The Entry and Link Model was initially meant to map Calibre entities to a common model aligned with the [OPDS Catalog 1.2](https://specs.opds.io/opds-1.2) specification.
 
-This makes a distinction between *Navigation* feeds where entries point to other feeds, and *Acquisition* feeds where entries refer to a particular book.
+This makes a distinction between **Navigation** feeds where entries point to other feeds, and **Acquisition** feeds where entries refer to a particular book.
 
-And each link in both feeds and entries must have a particular *type*, that identifies whether it points to a navigation or acquisition feed, to an acquisition (download), or an image, thumbnail etc.
+And each link in both feeds and entries must have a particular **type**, that identifies whether it points to a navigation or acquisition feed, to an acquisition (download), or an image, thumbnail etc.
 
 The Pages above will return an array of entries that are either `Entry` (e.g. ALL_AUTHORS has entries for AUTHOR_DETAIL) or `EntryBook` (e.g. AUTHOR_DETAIL has entries for BOOK_DETAIL). And each Entry has an array of links of a type that refers to a feed, download, image, related items etc.
 
@@ -121,7 +121,15 @@ TODO
 
 ## Templates
 
-doT & Twig
+After the initial page, COPS will generate web pages server-side or client-side (with HtmlRenderer or JsonRenderer). The choice will depend on the user agent of the browser:
+- older devices and e-readers will use **server-side** rendering with PHP in `HtmlRenderer`
+- modern browsers will use **client-side** rendering with Javascript in [util.js](https://github.com/mikespub-org/seblucas-cops/blob/main/util.js) and `JsonRenderer`.
+
+COPS supports 2 template engines: doT & Twig. They both support client-side and server-side rendering thanks to ported libraries, but [doT](https://github.com/olado/doT) was developed with client-side Javascript and is frozen since 2020, while [Twig](https://twig.symfony.com/) was developed with server-side PHP and is still quite active.
+
+With both template engines, the initial page template is rendered server-side by `HtmlRenderer` using `DotPHPTemplate` or `TwigTemplate`, and all other template files are then included and rendered client-side or server-side.
+
+Users can choose between different sets of templates, and they may support different styles within a template set. If you want to develop or customize templates, the `twigged` template explains the difference in doT and Twig syntax in its [README.md](https://github.com/mikespub-org/seblucas-cops/blob/main/templates/twigged/README.md)
 
 ## Dependencies
 
