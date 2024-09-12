@@ -168,7 +168,5 @@ In development mode, some additional packages are used:
   - mikespub/epub-loader to search information on books, authors etc.
   - webonyx/graphql-php for the GraphQL interface
 - Via CDN in templates
-  - dataTables.bootstrap5
-  - graphql-playground-react
-  - jquery.dataTables
-
+  - datatables.net with datatables.net-bs5
+  - graphiql with react, react-dom and graphql
