@@ -131,6 +131,44 @@ With both template engines, the initial page template is rendered server-side by
 
 Users can choose between different sets of templates, and they may support different styles within a template set. If you want to develop or customize templates, the `twigged` template explains the difference in doT and Twig syntax in its [README.md](https://github.com/mikespub-org/seblucas-cops/blob/main/templates/twigged/README.md)
 
+The template syntax used in the COPS templates is deliberately limited to ensure compatibility. The main difference in how doT and Twig template sets are used is [template inheritance](https://twig.symfony.com/doc/3.x/templates.html#template-inheritance) (extends), something that doT doesn't really support but is a core feature for Twig templates.
+
 ## Dependencies
 
-TODO
+COPS requires both [PHP packages](https://packagist.org/) and [NPM assets](https://www.npmjs.com/) which are defined in [composer.json](https://github.com/mikespub-org/seblucas-cops/blob/main/composer.json) using [Asset Packagist](https://asset-packagist.org/)
+
+- PHP Packages
+  - mikespub/epubjs-reader for the epub.js reader
+  - mikespub/php-epub-meta to open EPUB files
+  - nikic/fast-route for URL routing
+  - phpmailer/phpmailer to send mail to Kindle
+  - twig/twig to support Twig templates
+- NPM Assets
+  - bootstrap 3
+  - dot
+  - jquery
+  - js-cookie
+  - lru-fast
+  - magnific-popup
+  - normalize.css
+  - corejs-typeahead
+  - twig
+- Via CDN in templates
+  - bootstrap 5
+  - swagger-ui-dist
+- Local Resources
+  - monocle
+  - seblucas/dot-php
+  - simonpioli/sortelements
+
+In development mode, some additional packages are used:
+
+- PHP Packages
+  - kiwilan/php-opds for OPDS 2.0 feeds
+  - mikespub/epub-loader to search information on books, authors etc.
+  - webonyx/graphql-php for the GraphQL interface
+- Via CDN in templates
+  - dataTables.bootstrap5
+  - graphql-playground-react
+  - jquery.dataTables
+
