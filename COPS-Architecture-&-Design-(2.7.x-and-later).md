@@ -6,6 +6,15 @@ This can lead to some "strange" things in the way COPS is organized and how it h
 
 This Wiki page documents how COPS has been re-structured over the past few years and prepare for the future...
 
+## Design Principles
+
+Every product is based on goals, design principles, choices and preferences that may not always be clearly stated. This fork tries to stay true to the original [goals and design principles](https://github.com/seblucas/cops#why-) from @seblucas
+
+- HTML / OPDS content server for Calibre (read-only)
+- simple tool to be installed on a small server (PHP)
+- support modern web browsers *and* old e-readers
+- do not try to replace all functionality available in Calibre
+
 ## Overall Architecture
 
 The overall flow to handle a request and prepare a response now looks like this:
