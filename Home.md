@@ -6,6 +6,7 @@ Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use i
 
 ## New or updated Wiki pages
 
+* 2024-10-16 Rename config_local.php to config/local.php and adapt URLs in Wiki pages
 * 2024-09-13 COPS Architecture & Design (2.7.x and later) moved to [DESIGN.md](https://github.com/mikespub-org/seblucas-cops/blob/main/DESIGN.md)
 * 2024-06-06 [Update translations](https://github.com/mikespub-org/seblucas-cops/wiki/Update-translations)
 * 2024-05-05 [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
@@ -32,22 +33,23 @@ COPS is a light alternative to Calibre content server / Calibre2OPDS.
 
 
 ## Howto / FAQ
-* [Opensearch in OPDS feed](https://github.com/seblucas/cops/wiki/Opensearch-in-OPDS-feed)
-* [Url Rewriting with COPS](https://github.com/seblucas/cops/wiki/Url-Rewriting-with-COPS)
-* [Howto - Synology](https://github.com/seblucas/cops/wiki/Howto---Synology)
-* [Howto - PHP Embedded Server](https://github.com/seblucas/cops/wiki/Howto---PhpEmbeddedServer)
-* [Full configuration with Nginx](https://github.com/seblucas/cops/wiki/Full-example-with-Nginx)
-* [FAQ](https://github.com/seblucas/cops/wiki/FAQ)
-* [Updating COPS translations](https://github.com/seblucas/cops/wiki/Update-translations)
+* [Opensearch in OPDS feed](https://github.com/mikespub-org/seblucas-cops/wiki/Opensearch-in-OPDS-feed)
+* [Url Rewriting with COPS](https://github.com/mikespub-org/seblucas-cops/wiki/Url-Rewriting-with-COPS)
+* [Howto - Synology](https://github.com/mikespub-org/seblucas-cops/wiki/Howto---Synology)
+* [Howto - PHP Embedded Server](https://github.com/mikespub-org/seblucas-cops/wiki/Howto---PhpEmbeddedServer)
+* [Full configuration with Nginx](https://github.com/mikespub-org/seblucas-cops/wiki/Full-example-with-Nginx)
+* [FAQ](https://github.com/mikespub-org/seblucas-cops/wiki/FAQ)
+* [Updating COPS translations](https://github.com/mikespub-org/seblucas-cops/wiki/Update-translations)
 
 ## Version History
-see [the official changelog](http://blog.slucas.fr/en/oss/calibre-opds-php-server-changelog)
+see [the official changelog](https://github.com/mikespub-org/seblucas-cops/blob/main/CHANGELOG.md)
 
-Or you can also check the [releases](https://github.com/seblucas/cops/releases)
+Or you can also check the [releases](https://github.com/mikespub-org/seblucas-cops/releases)
 
-## Demo
+## Demo (original)
 * [Using any browser](http://cops-demo.slucas.fr/index.php)
 * [Using OPDS client](http://cops-demo.slucas.fr/feed.php)
 
 ## Home page
-http://blog.slucas.fr/en/oss/calibre-opds-php-server
+https://github.com/mikespub-org/seblucas-cops (this fork)
+http://blog.slucas.fr/en/oss/calibre-opds-php-server (original)
