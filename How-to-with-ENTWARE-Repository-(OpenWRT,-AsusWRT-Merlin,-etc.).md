@@ -86,13 +86,13 @@ Adding mod-rewrite (useful for Kobo users) (from: https://github.com/seblucas/co
 With something like this (it's only one row), in my installation I put cops in /opt/var/share/www/cops/ (witch will be http://router.asus.com:81/cops) :
 
 	cat >> /opt/etc/lighttpd/conf.d/99-cops_rewrite.conf << EOF
-	url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/fetch.php?data=$1&type=$2", "^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/fetch.php?data=$1&db=$2&type=$3")
+	url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/index.php/fetch/0/$1/ignore.$2", "^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/index.php/fetch/$2/$1/ignore.$3")
 	
 	EOF
 
 ## Configure COPS:
 
-	nano -w /opt/share/www/cops/config_local.php
+	nano -w /opt/share/www/cops/config/local.php
 
 put the absolute path of your calibre db in $config['calibre_directory'] , for example:
 
@@ -102,7 +102,7 @@ put the absolute path of your calibre db in $config['calibre_directory'] , for e
 	?>
 
 
-For all available variables, check the file config_local.php.example (and config_default.php), for every one you want to modify set it into config_local.php at your desired value, otherwise will lose the mod at the first update of COPS!
+For all available variables, check the file config/local.php.example (and config/default.php), for every one you want to modify set it into config/local.php at your desired value, otherwise will lose the mod at the first update of COPS!
 
 **_URL Rewrite for KOBO:_**
 If you want direct-download using Kobo you should also set $config['cops_use_url_rewriting'] to 1 (need for automatic download from your ebook-reader using onboard browser), put in the row before ?>
@@ -140,7 +140,7 @@ On my RT-AC68U I have not encountered any problems.
 My target was to consult and download eBooks directly from my Kindle without having to use a PC. I got it. When I add o make high-management of ebook I use Calibre on NFS.
 
 If you need in COPS it's possible to configure something about thumbnail generation and handling, to improve performance, listing, etc. 
-Adjust to your needs this lines in cops/config_local.php could improve performance. This is mine, they're a little CPU aggressive...configure on your needs!
+Adjust to your needs this lines in cops/config/local.php could improve performance. This is mine, they're a little CPU aggressive...configure on your needs!
 
    /*
 					* Update Epub metadata before download

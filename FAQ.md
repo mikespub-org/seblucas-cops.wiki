@@ -26,7 +26,7 @@ You have to enable URL rewriting ($config['cops_use_url_rewriting']) to make it 
 
 <a name="new-version">**Each time I install a new version of COPS, all my settings are lost**</a>
 
-You may have modified config_default.php and you shouldn't, all your settings should be in config_local.php which is never overwritten.
+You may have modified config/default.php and you shouldn't, all your settings should be in config/local.php which is never overwritten.
 
 [return to top](#top)
 
@@ -73,7 +73,7 @@ It may be because the file path stored on Calibre library is different from the 
 
 <a name="download-issues">**COPS seems to be working correctly (I can see covers and book information) but I can't download books**</a>
 
-9 times out of 10, it's due to this setting in config_local.php :
+9 times out of 10, it's due to this setting in config/local.php :
 
 ``
 $config['cops_use_url_rewriting'] = "1";
@@ -99,7 +99,7 @@ As stated in the comment : it should only be filled when using Nginx. If you don
 
 You can enable the send to function in COPS by inserting the correct informations in your config file.
 
-copy the appropriate section from config_default.php in your config_local.php
+copy the appropriate section from config/default.php in your config/local.php
 ```
 /*
  * Enable and configure Send To Kindle (or Email) feature.

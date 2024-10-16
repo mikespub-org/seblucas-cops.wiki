@@ -1,20 +1,16 @@
-The Kobo eReader Touch's browser cannot download through php file (the extension has to be known). To allow downloading on this eReader, you must enable Url Rewriting (cops_use_url_rewriting) in `config_local.php`. Additionally, you might need to add some additional lines to the configuration of your http server.
+The Kobo eReader Touch's browser cannot download through php file (the extension has to be known). To allow downloading on this eReader, you can use Route Urls in COPS 3.x or enable Url Rewriting (cops_use_url_rewriting) in `config/local.php` for earlier versions. Additionally, you might need to add some additional lines to the configuration of your http server.
 
  * Nginx :
 ``` 
       location /download/ {
-          rewrite ^/download/(\d*)/(\d*)/.*\.kepub\.epub$ /fetch.php?data=$1&db=$2&type=epub last;
-          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /fetch.php?data=$1&db=$2&type=$3 last;
-          rewrite ^/download/(\d*)/.*\.kepub\.epub$ /fetch.php?data=$1&type=epub last;
-          rewrite ^/download/(\d+)/.*\.(.*)$ /fetch.php?data=$1&type=$2 last;
+          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /index.php/fetch/$2/$1/ignore.$3 last;
+          rewrite ^/download/(\d+)/.*\.(.*)$ /index.php/fetch/0/$1/ignore.$2 last;
           break;
       }
 
       location /view/ {
-          rewrite ^/view/(\d*)/(\d*)/.*\.kepub\.epub$ /fetch.php?data=$1&db=$2&type=epub&view=1 last;
-          rewrite ^/view/(\d*)/(\d*)/.*\.(.*)$ /fetch.php?data=$1&db=$2&type=$3&view=1 last;
-          rewrite ^/view/(\d*)/.*\.kepub\.epub$ /fetch.php?data=$1&type=epub&view=1 last;
-          rewrite ^/view/(\d*)/.*\.(.*)$ /fetch.php?data=$1&type=$2&view=1 last;
+          rewrite ^/view/(\d+)/(\d+)/.*\.(.*)$ /index.php/inline/$2/$1/ignore.$3 last;
+          rewrite ^/view/(\d+)/.*\.(.*)$ /index.php/inline/0/$1/ignore.$2 last;
           break;
       }
 ```
@@ -26,13 +22,13 @@ The Kobo eReader Touch's browser cannot download through php file (the extension
  * Cherokee (Thanks to Christophe) :
    * Add a Behavior of type Regular Expression : `/cops/download/(.*)/.*\.(.*)$`
    * Choose the handler Redirection
-   * Add the substitution regexp : `/cops/download/(.*)/.*\.(.*)$" --> "/cops/fetch.php?data=$1&type=$2`
+   * Add the substitution regexp : `/cops/download/(.*)/.*\.(.*)$" --> "/cops/index.php/fetch/0/$1/ignore.$2`
 
  * Lighttpd (Nas4free) :
    * you have to manually enter the url-rewriting rules from the webserver tab of the web gui.
 there is a "Auxiliary parameters" texbox in witch you have to enter this string (adjust the path for your specific case) :
 
 ``` 
-url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/fetch.php?data=$1&type=$2", 
-"^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/fetch.php?data=$1&db=$2&type=$3")
+url.rewrite-once = ("/cops/download/(.*)/.*\.(.*)$" => "/cops/index.php/fetch/0/$1/ignore.$2", 
+"^/cops/download/(\d+)/(\d+)/.*\.(.*)$" => "/cops/index.php/fetch/$2/$1/ignore.$3")
 ``` 

@@ -10,12 +10,12 @@ server {
     access_log  /var/log/nginx/opds.access.log;
     error_log /var/log/nginx/opds.error.log;
     root   /var/www/opds;
-    index feed.php;
+    index index.php;
 
     #Useful only for Kobo reader
     location /download/ {
-          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /fetch.php?data=$1&db=$2&type=$3 last;
-          rewrite ^/download/(\d+)/.*\.(.*)$ /fetch.php?data=$1&type=$2 last;
+          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /index.php/fetch/$2/$1/ignore.$3 last;
+          rewrite ^/download/(\d+)/.*\.(.*)$ /index.php/fetch/0/$1/ignore.$2 last;
           break;
         }
 
@@ -29,10 +29,13 @@ server {
     }
 
     #Not necessarily correct, it depends on distro.
-    location ~ \.php$ {
+    location ~ ^(.+\.php)(.*)$ {
+       fastcgi_split_path_info ^(.+\.php)(.*)$;
+       if (!-f $document_root$fastcgi_script_name) { return 404; }
+       #fastcgi_pass    unix:/tmp/fcgi.sock;
+       fastcgi_pass 127.0.0.1:9000;
+       fastcgi_index index.php;
        include /etc/nginx/fastcgi_params;
-       fastcgi_param   SCRIPT_FILENAME  $document_root$fastcgi_script_name;
-       fastcgi_pass    unix:/tmp/fcgi.sock;
     }
 
     location /Calibre {
@@ -42,7 +45,7 @@ server {
 }
 ```
 
-And the COPS's config_local.php :
+And the COPS's config/local.php :
 
 ```
 if (!isset($config))

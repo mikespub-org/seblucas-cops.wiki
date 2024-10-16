@@ -15,9 +15,9 @@ flowchart LR
   client --> proxy --> cops
 ```
 
-No change needed in `config_local.php`
+No change needed in `config/local.php`
 
-If you want to enforce going via reverse proxy, specify `cops_full_url` in `config_local.php`:
+If you want to enforce going via reverse proxy, specify `cops_full_url` in `config/local.php`:
 
 ```php
 // specify with full host url
@@ -34,7 +34,7 @@ flowchart LR
   client --> proxy --> cops
 ```
 
-Specify `cops_full_url` in `config_local.php`:
+Specify `cops_full_url` in `config/local.php`:
 
 ```php
 // specify proxy prefix
@@ -58,7 +58,7 @@ flowchart LR
   direct --> cops
 ```
 
-a. Specify `cops_trusted_proxies` and `cops_trusted_headers` in `config_local.php`:
+a. Specify `cops_trusted_proxies` and `cops_trusted_headers` in `config/local.php`:
 
 ```php
 // specify trusted proxies (add as needed)
@@ -69,7 +69,7 @@ $config['cops_trusted_headers'] = ['x-forwarded-host', 'x-forwarded-proto', 'x-f
 
 See https://symfony.com/doc/current/deployment/proxies.html for more information
 
-b. Or add some logic in `config_local.php` to adapt `cops_full_url` based on server request:
+b. Or add some logic in `config/local.php` to adapt `cops_full_url` based on server request:
 
 ```php
 if ($_SERVER['REMOTE_ADDR'] === '172.18.0.1') {
@@ -86,4 +86,4 @@ if ($_SERVER['REMOTE_ADDR'] === '172.18.0.1') {
 
 If you're not quite sure the reverse proxy configurations you made are doing what they're supposed to, have a look at the `/checkconfig.php` page, especially the section "Check if the base URL looks OK".
 
-It will show you the base URL as seen by COPS locally, any `cops_full_url` you defined in `config_local.php` or the `cops_trusted_proxies` and `cops_trusted_headers` and their respective values that COPS received for that request
+It will show you the base URL as seen by COPS locally, any `cops_full_url` you defined in `config/local.php` or the `cops_trusted_proxies` and `cops_trusted_headers` and their respective values that COPS received for that request
