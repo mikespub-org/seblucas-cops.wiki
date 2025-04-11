@@ -6,6 +6,7 @@ Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use i
 
 ## New or updated Wiki pages
 
+* 2025-04-11 Fix links in [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
 * 2024-10-16 Rename config_local.php to config/local.php and adapt URLs in Wiki pages
 * 2024-09-13 COPS Architecture & Design (2.7.x and later) moved to [DESIGN.md](https://github.com/mikespub-org/seblucas-cops/blob/main/DESIGN.md)
 * 2024-06-06 [Update translations](https://github.com/mikespub-org/seblucas-cops/wiki/Update-translations)
