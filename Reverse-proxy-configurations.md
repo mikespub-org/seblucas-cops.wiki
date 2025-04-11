@@ -10,8 +10,8 @@
 ```mermaid
 flowchart LR
   client((Internet))
-  proxy[Reverse Proxy\nhttps://cops.site.com/]
-  cops[COPS\nhttp://127.0.0.1:8080/]
+  proxy[Reverse Proxy<br/><a href='#'>https://cops.site.com/</a>]
+  cops[COPS<br/><a href='#'>http://127.0.0.1:8080/</a>]
   client --> proxy --> cops
 ```
 
@@ -29,8 +29,8 @@ $config['cops_full_url'] = 'https://cops.site.com/';
 ```mermaid
 flowchart LR
   client((Internet))
-  proxy[Reverse Proxy\nhttps://www.site.com/cops/]
-  cops[COPS\nhttp://127.0.0.1:8080/]
+  proxy[Reverse Proxy<br/><a href='#'>https://www.site.com/cops/</a>]
+  cops[COPS<br/><a href='#'>http://127.0.0.1:8080/</a>]
   client --> proxy --> cops
 ```
 
@@ -48,9 +48,9 @@ $config['cops_full_url'] = '/cops/';
 ```mermaid
 flowchart LR
   client((Internet))
-  proxy[Reverse Proxy\nhttps://www.site.com/books/]
-  cops[COPS\nhttp://172.18.0.2/]
-  docker[Docker\nhttp://172.17.0.1/cops/]
+  proxy[Reverse Proxy<br/><a href='#'>https://www.site.com/books/</a>]
+  cops[COPS<br/><a href='#'>http://172.18.0.2/</a>]
+  docker[Docker<br/><a href='#'>http://172.17.0.1/cops/</a>]
   internal((Internal))
   direct((Direct))
   client --> proxy --> docker --> cops
