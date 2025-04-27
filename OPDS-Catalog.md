@@ -1,0 +1,5 @@
+A core function of COPS is being able to access your library via an OPDS feed.  Readers that support this allow you to browse your library directly in the reader, making it easy to download the books you want to read.  Examples of this are [Librera on Android](https://play.google.com/store/apps/details?id=com.foobnix.pdf.reader&hl=en-US&pli=1) and [KOReader](https://github.com/koreader/koreader) on Android and various eInk readers such as jailbroken Kindles.
+
+The OPDS catalog of your books can be reached by adding `/feed` to the end of your COPS URL - e.g. `http://myserver.example.com/index.php/feed`.
+
+Readers that support discovery of OPDS feeds via embedded link tags, such as Librera, do not need `/feed` specified when adding an OPDS library.  KOReader currently requires the full URL ending in `/feed`.
