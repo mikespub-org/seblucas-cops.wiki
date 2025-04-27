@@ -34,6 +34,7 @@ COPS is a light alternative to Calibre content server / Calibre2OPDS.
 
 
 ## Howto / FAQ
+* [Access your library as an OPDS feed](https://github.com/mikespub-org/seblucas-cops/wiki/OPDS-Catalog)
 * [Opensearch in OPDS feed](https://github.com/mikespub-org/seblucas-cops/wiki/Opensearch-in-OPDS-feed)
 * [Url Rewriting with COPS](https://github.com/mikespub-org/seblucas-cops/wiki/Url-Rewriting-with-COPS)
 * [Howto - Synology](https://github.com/mikespub-org/seblucas-cops/wiki/Howto---Synology)
