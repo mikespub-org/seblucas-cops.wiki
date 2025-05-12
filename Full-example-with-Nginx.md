@@ -38,8 +38,8 @@ server {
        include /etc/nginx/fastcgi_params;
     }
 
-    location /Calibre {
-        root /home/calibre/Dropbox;
+    location /books {
+        root /;
         internal;
     }
 }
@@ -52,13 +52,14 @@ if (!isset($config)) {
     $config = [];
 }
 
-$config['calibre_directory'] = '/home/calibre/Dropbox/Calibre/';
-
-$config['calibre_internal_directory'] = '/Calibre/';
+$config['calibre_directory'] = '/books/';
 
 $config['cops_full_url'] = 'opds.mydomain.com'; 
 
 $config['cops_x_accel_redirect'] = "X-Accel-Redirect";
+
+// @deprecated 1.3.1 use absolute paths in calibre_directory
+//$config['calibre_internal_directory'] = '';
 
 // Useful only for Kobo reader - no longer needed for COPS 3.x
 //$config['cops_use_url_rewriting'] = "1";
