@@ -1,4 +1,8 @@
-The Kobo eReader Touch's browser cannot download through php file (the extension has to be known). To allow downloading on this eReader, you can use Route Urls in COPS 3.x or enable Url Rewriting (cops_use_url_rewriting) in `config/local.php` for earlier versions.
+The Kobo eReader Touch's browser cannot download through php file (the extension has to be known).
+
+With COPS 3.x, you can use the default Route Urls to support downloading on this eReader.
+
+For earlier versions, you can enable Url Rewriting (cops_use_url_rewriting) in `config/local.php`.
 
 **The following changes are no longer required for COPS 3.x**
 
