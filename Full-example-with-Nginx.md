@@ -12,12 +12,12 @@ server {
     root   /var/www/opds;
     index index.php;
 
-    #Useful only for Kobo reader
-    location /download/ {
-          rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /index.php/fetch/$2/$1/ignore.$3 last;
-          rewrite ^/download/(\d+)/.*\.(.*)$ /index.php/fetch/0/$1/ignore.$2 last;
-          break;
-        }
+    #Useful only for Kobo reader - no longer needed for COPS 3.x
+    #location /download/ {
+    #      rewrite ^/download/(\d+)/(\d+)/.*\.(.*)$ /index.php/fetch/$2/$1/ignore.$3 last;
+    #      rewrite ^/download/(\d+)/.*\.(.*)$ /index.php/fetch/0/$1/ignore.$2 last;
+    #      break;
+    #}
 
     #Can break loading the images - if you don't see anything, comment
     location ~ ^/images.*\.(gif|png|ico|jpg)$ {
@@ -47,20 +47,19 @@ server {
 
 And the COPS's config/local.php :
 
-```
-if (!isset($config))
-        $config = array();
-  
-    $config['calibre_directory'] = '/home/calibre/Dropbox/Calibre/';
-    
-    $config['calibre_internal_directory'] = '/Calibre/'; 
-
-    $config['cops_full_url'] = 'opds.mydomain.com'; 
-        
-    $config['cops_x_accel_redirect'] = "X-Accel-Redirect";
-    
-    $config['cops_use_url_rewriting'] = "1";
-    
-
+```php
+if (!isset($config)) {
+    $config = [];
 }
+
+$config['calibre_directory'] = '/home/calibre/Dropbox/Calibre/';
+
+$config['calibre_internal_directory'] = '/Calibre/';
+
+$config['cops_full_url'] = 'opds.mydomain.com'; 
+
+$config['cops_x_accel_redirect'] = "X-Accel-Redirect";
+
+// Useful only for Kobo reader - no longer needed for COPS 3.x
+//$config['cops_use_url_rewriting'] = "1";
 ```
