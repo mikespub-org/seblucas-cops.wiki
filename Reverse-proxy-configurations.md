@@ -4,6 +4,7 @@
 1. [Simple with COPS accessible in "subdirectory"](#simple-with-cops-accessible-in-subdirectory)
 1. [Complex with multiple entrypoints](#complex-with-multiple-entrypoints)
 1. [Debugging proxy configurations](#debugging-proxy-configurations)
+1. [Using CDN for COPS resources](#using-cdn-for-cops-resources)
 
 ## Simple without subdirectory
 
@@ -87,3 +88,24 @@ if ($_SERVER['REMOTE_ADDR'] === '172.18.0.1') {
 If you're not quite sure the reverse proxy configurations you made are doing what they're supposed to, have a look at the `/checkconfig.php` page, especially the section "Check if the base URL looks OK".
 
 It will show you the base URL as seen by COPS locally, any `cops_full_url` you defined in `config/local.php` or the `cops_trusted_proxies` and `cops_trusted_headers` and their respective values that COPS received for that request
+
+## Using CDN for COPS resources
+
+Specify `cops_resources_cdn` in `config/local.php`:
+
+```php
+// this will replace the base url or full url for images, files etc.
+//$config['cops_resources_cdn'] = 'https://fastly.site.com/cops/';
+```
+
+Note: you will need to set Access-Control-Allow-Origin in cache for jquery/fetch requests with Origin headers
+
+For example with Fastly CDN: https://docs.fastly.com/en/guides/enabling-cross-origin-resource-sharing
+
+```vcl
+ # Cache condition COPS Origin : 10
+ if ( req.url ~ "^/cops" && req.http.Origin ) {
+   # Header rewrite CORS Allow : 10
+   set beresp.http.Access-Control-Allow-Origin = "*";
+ }
+```
