@@ -5,6 +5,7 @@
 1. [Complex with multiple entrypoints](#complex-with-multiple-entrypoints)
 1. [Debugging proxy configurations](#debugging-proxy-configurations)
 1. [Using CDN for COPS resources](#using-cdn-for-cops-resources)
+1. [Using external storage for Calibre library](#using-external-storage-for-calibre-library)
 
 ## Simple without subdirectory
 
@@ -104,7 +105,7 @@ Specify `cops_resources_cdn` in `config/local.php`:
 
 ```php
 // this will replace the base url or full url for images, files etc.
-//$config['cops_resources_cdn'] = 'https://fastly.site.com/cops/';
+$config['cops_resources_cdn'] = 'https://fastly.site.com/cops/';
 ```
 
 Note: you will need to set Access-Control-Allow-Origin in cache for jquery/fetch requests with Origin headers
@@ -118,3 +119,32 @@ For example with Fastly CDN: https://docs.fastly.com/en/guides/enabling-cross-or
    set beresp.http.Access-Control-Allow-Origin = "*";
  }
 ```
+
+## Using external storage for Calibre library
+
+In case your Calibre library is stored on an external cloud, the easiest approach is to *sync* or *mount* the external storage on your COPS server.
+
+For SMB/CIFS shares or WebDAV folders you can use the `mount` command on Linux, for other cloud storage you can use [rclone](https://rclone.org/) or a specific client to make the external storage "available" to COPS. See also [issue #129](https://github.com/mikespub-org/seblucas-cops/issues/129) for some ideas or work-arounds in case you have special constraints.
+
+If that is not an option, or you prefer to access the external storage directly for all Calibre files, you can use the "external storage" option in COPS.
+Not all features will be available in this configuration, e.g. no kepub version or metadata updates, and no monocle epub reader.
+
+```mermaid
+flowchart LR
+  client((Internet))
+  storage[External Storage<br/><a href='#'>https://external.storage.com/calibre/</a>]
+  site[Reverse Proxy or COPS<br/><a href='#'>https://www.site.com/cops/</a>]
+  database[metadata.db]
+  client -- Calibre --> storage
+  client -- pages --> site
+  site <-.- database
+```
+
+Specify `calibre_external_storage` in `config/local.php`:
+
+```php
+// For example a static website, AWS S3 bucket, Nextcloud site, Google Drive, ...
+$config['calibre_external_storage'] = 'https://external.storage.com/calibre/';
+```
+
+Note: you will still need to *copy* the Calibre `metadata.db` database file to the `$config['calibre_directory']` directory on your COPS server.
