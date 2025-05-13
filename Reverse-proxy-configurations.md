@@ -49,9 +49,9 @@ $config['cops_full_url'] = '/cops/';
 ```mermaid
 flowchart LR
   client((Internet))
-  proxy[Reverse Proxy<br/><a href='#'>https://www.site.com/books/</a>]
+  proxy[Reverse Proxy<br/><a href='#'>https://www.site.com/cops/</a>]
   cops[COPS<br/><a href='#'>http://172.18.0.2/</a>]
-  docker[Docker<br/><a href='#'>http://172.17.0.1/cops/</a>]
+  docker[Docker<br/><a href='#'>http://172.17.0.1/books/</a>]
   internal((Internal))
   direct((Direct))
   client --> proxy --> docker --> cops
@@ -76,9 +76,9 @@ b. Or add some logic in `config/local.php` to adapt `cops_full_url` based on ser
 if ($_SERVER['REMOTE_ADDR'] === '172.18.0.1') {
     $via = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? '';
     if ($via === 'www.site.com') {
-        $config['cops_full_url'] = 'https://www.site.com/books/';
+        $config['cops_full_url'] = 'https://www.site.com/cops/';
     } elseif ($via === '172.17.0.1') {
-        $config['cops_full_url'] = 'http://172.17.0.1/cops/';
+        $config['cops_full_url'] = 'http://172.17.0.1/books/';
     }
 }
 ```
@@ -90,6 +90,15 @@ If you're not quite sure the reverse proxy configurations you made are doing wha
 It will show you the base URL as seen by COPS locally, any `cops_full_url` you defined in `config/local.php` or the `cops_trusted_proxies` and `cops_trusted_headers` and their respective values that COPS received for that request
 
 ## Using CDN for COPS resources
+
+```mermaid
+flowchart LR
+  client((Internet))
+  cdn[Fastly CDN<br/><a href='#'>https://fastly.site.com/cops/</a>]
+  site[Reverse Proxy or COPS<br/><a href='#'>https://www.site.com/cops/</a>]
+  client -- images etc. --> cdn --> site
+  client -- pages --> site
+```
 
 Specify `cops_resources_cdn` in `config/local.php`:
 
