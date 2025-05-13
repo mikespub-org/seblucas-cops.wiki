@@ -6,6 +6,7 @@ Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use i
 
 ## New or updated Wiki pages
 
+* 2025-05-13 Add [Using external storage for Calibre library](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations#using-external-storage-for-calibre-library) in [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
 * 2025-05-12 Add [Using CDN for COPS resources](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations#using-cdn-for-cops-resources) in [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
 * 2025-04-11 Fix links in [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
 * 2024-10-16 Rename config_local.php to config/local.php and adapt URLs in Wiki pages
