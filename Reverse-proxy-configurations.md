@@ -116,7 +116,8 @@ For example with Fastly CDN: https://docs.fastly.com/en/guides/enabling-cross-or
  # Cache condition COPS Origin : 10
  if ( req.url ~ "^/cops" && req.http.Origin ) {
    # Header rewrite CORS Allow : 10
-   set beresp.http.Access-Control-Allow-Origin = "*";
+   # set resp.http.Access-Control-Allow-Origin = "*";
+   set resp.http.Access-Control-Allow-Origin = req.http.Origin;
  }
 ```
 
