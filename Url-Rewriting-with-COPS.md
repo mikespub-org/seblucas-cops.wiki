@@ -2,6 +2,12 @@ The Kobo eReader Touch's browser cannot download through php file (the extension
 
 With COPS 3.x, you can use the default Route Urls to support downloading on this eReader.
 
+To get the COPS 3.x route URLs working for lighttpd, set `$config['cops_front_controller'] = 'index.php';` in `config/local.php` and add something like the following to the part of the lighttpd config that manages the COPS directory (adjust the past for your specific case):
+
+```
+url.rewrite-if-not-file = ( "^/cops/(.*)" => "/cops/index.php/$1" )
+```
+
 For earlier versions, you can enable Url Rewriting (cops_use_url_rewriting) in `config/local.php`.
 
 **The following changes are no longer required for COPS 3.x**
