@@ -6,6 +6,7 @@ Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use i
 
 ## New or updated Wiki pages
 
+* 2026-01-24 Add [Custom eBook Readers](https://github.com/mikespub-org/seblucas-cops/wiki/Custom-eBook-Readers) page
 * 2025-12-17 Save [Original Project Page](https://github.com/mikespub-org/seblucas-cops/wiki/Original-Project-Page) (blog <http://blog.slucas.fr/en/oss/calibre-opds-php-server>)
 * 2025-09-28 Add integration with other PHP frameworks in [Framework/README.md](https://github.com/mikespub-org/seblucas-cops/blob/main/src/Framework/README.md)
 * 2025-05-13 Add [Using external storage for Calibre library](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations#using-external-storage-for-calibre-library) in [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
