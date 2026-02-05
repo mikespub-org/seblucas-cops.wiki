@@ -71,6 +71,21 @@ $config['cops_trusted_headers'] = ['x-forwarded-host', 'x-forwarded-proto', 'x-f
 
 See https://symfony.com/doc/current/deployment/proxies.html for more information
 
+Sample Caddyfile with [caddy as reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#examples) for /books/* in Docker:
+```
+:80 {
+        handle_path /books/* {
+                reverse_proxy cops:80 {
+                        # https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#defaults
+                        # https://symfony.com/doc/current/deployment/proxies.html#reverse-proxy-in-a-subpath-subfolder
+                        header_up X-Forwarded-Prefix /books
+                }
+        }
+
+        respond "Hello, world!"
+}
+```
+
 b. Or add some logic in `config/local.php` to adapt `cops_full_url` based on server request:
 
 ```php
