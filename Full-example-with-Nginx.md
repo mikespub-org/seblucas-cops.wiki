@@ -38,9 +38,20 @@ server {
        include /etc/nginx/fastcgi_params;
     }
 
-    location /books {
-        root /;
+    # use internal redirect location for X-Accel-Redirect - do not use /books/ or other COPS urls with front controller
+    location /_redirect_/ {
         internal;
+        alias /books/;
+    }
+
+    # use front controller for COPS
+    location ~ ^/(?!(index\.php|_redirect_)) {
+        try_files $uri /index.php$request_uri;
+    }
+
+    # deny access to .htaccess/.htpasswd files
+    location ~ /\.ht {
+        deny all;
     }
 }
 ```
@@ -54,13 +65,15 @@ if (!isset($config)) {
 
 $config['calibre_directory'] = '/books/';
 
+// use front controller for nicer URLs
+$config['cops_front_controller'] = 'index.php';
+
 $config['cops_full_url'] = 'opds.mydomain.com'; 
 
 $config['cops_x_accel_redirect'] = "X-Accel-Redirect";
 
-// @deprecated 1.3.1 use absolute paths in calibre_directory
-//$config['calibre_internal_directory'] = '';
-
-// Useful only for Kobo reader - no longer needed for COPS 3.x
-//$config['cops_use_url_rewriting'] = "1";
+// map /books/ to internal redirect location for COPS 4.2+
+$config['cops_x_accel_mapping'] = [
+    '/books/' => '/_redirect_/',
+];
 ```
