@@ -6,6 +6,7 @@ Note the mikespub-org/seblucas-cops its just a personal fork, feel free to use i
 
 ## New or updated Wiki pages
 
+* 2026-02-09 Update [Full example with Nginx](https://github.com/mikespub-org/seblucas-cops/wiki/Full-example-with-Nginx) with mapping of filepath for x-accel-redirect
 * 2026-02-05 Add sample Caddyfile with [caddy as reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#examples) in [Reverse proxy configurations](https://github.com/mikespub-org/seblucas-cops/wiki/Reverse-proxy-configurations)
 * 2026-01-24 Add [Custom eBook Readers](https://github.com/mikespub-org/seblucas-cops/wiki/Custom-eBook-Readers) page
 * 2025-12-17 Save [Original Project Page](https://github.com/mikespub-org/seblucas-cops/wiki/Original-Project-Page) (blog <http://blog.slucas.fr/en/oss/calibre-opds-php-server>)
